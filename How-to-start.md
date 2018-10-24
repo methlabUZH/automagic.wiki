@@ -1,0 +1,34 @@
+## Start **Automagic**
+To run **Automagic**, start Matlab and change your working directory to the unzipped folder (automagic-master)
+Type `runAutomagic` and the project GUI will appear:
+
+![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image6-21.png) 
+
+## **Automagic** directory hierarchy
+Automagic assumes that EEG recordings are stored within a folder of each subject. Each subject is stored in a data folder: ![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image3-17.png)
+
+The preprocessed data is stored in the results folder and contains for each EEG file one preprocessed EEG file (i.e. `gip_Sub-01-task-rest-EEG-01.mat`), reduced EEG file (`reduced_Sub-01-task-rest-EEG-01.mat`),  methods logfile(`Sub-01-task-rest-EEG-01_log.txt`), visual output (`Sub-01-task-rest-EEG-01.jpg`), one visual output of the original file (1Hz filtered, `Sub-01-task-rest-EEG-01_orig.jpg`), and one file with the data after all preprocessing steps (if the option *save a .mat file is activated*):
+
+![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image1-19.png)
+
+## How to create a new study
+1. Start **Automagic** (as explained above)
+1. Navigate to the drop-down list *Select Project*
+1. Select *Create New Project…*
+1. Name your project 
+1. Choose the Data folder (where the raw data is)
+1. Optional. Choose the Results folder where you want to save your preprocessed data
+1. Choose the EEG System that was used to record your data:
+    * You always have to provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, ...). 
+    * For Electrical geodesics (EGI HCGSN) recordings with 128 and 256 channels (or if the reference is included 129 and 257 respectively), various information is preset, as explained below 
+    * If you are working with another EEG system select *Other...*  
+ Note, that Automagic supports the formats that are supported by EEGLAB.
+1. By typing the channel indices (not the labels!) into the field *Exclude* you can exclude channels from further processing 
+1. Set the channel location file:
+    * Unless your data contains an EEGLAB EEG structure with channel locations (`EEG.chanlocs`) included (or is an EGI file (128(+1) and 256(+1) channels)), you need to provide a file supported by EEGLAB `pop_chanedit` function, in which channel locations are specified.
+    * The *Channel location file* (with the full path).
+    * The *Channel location file type* must specify the type of the file as required by `pop_chanedit` (eg. `.sfp`).
+1. Indicate the sampling rate in Hz unless it is indicated in the EEG structure (`EEG.srate`). This is specially the case for `.txt` formats where there is no sampling rate in the structure.
+1. If a specific reference channel is included in your data, please indicate the index of that channel so it is excluded from the bad channel detection. 
+
+By now you could simply press the *Create Project* button and you would have created a new project, ready to be preprocessed. However, before pressing on *Create Project*, you can change the default configurations for the preprocessing methods that are implemented **Automagic**. 
