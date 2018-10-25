@@ -31,4 +31,4 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 1. Indicate the sampling rate in Hz unless it is indicated in the EEG structure (`EEG.srate`). This is specially the case for `.txt` formats where there is no sampling rate in the structure.
 1. If a specific reference channel is included in your data, please indicate the index of that channel so it is excluded from the bad channel detection. 
 
-By now you could simply press the *Create Project* button and you would have created a new project, ready to be preprocessed. However, before pressing on *Create Project*, you can change the default configurations for the preprocessing methods that are implemented **Automagic**. 
+By now you could simply press the *Create Project* button and you would have created a new project, ready to be preprocessed. However, before pressing on *Create Project*, you can change the default [configurations as explained here](https://github.com/methlabUZH/automagic/wiki/Configurations) for the preprocessing methods that are implemented **Automagic**. 
