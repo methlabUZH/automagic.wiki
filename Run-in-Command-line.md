@@ -44,6 +44,22 @@ params = struct('FilterParams', struct('notch', struct('freq', 50), ...
 
 The example above specifies only the parameters given to filtering and clean_rawdata(). Any other parameters that are omitted, for example MARA ICA or RPCA, will be replaced by default values defined in `DefaultParameters.m`.
 
+Following convention are used for parameter structures:
+* If a strcuture is not given at all, then the default values defined in `DefaultParameters.m` will be used.
+* If a parameter is defined as `my_param = strcut()`, then again the default values for that structure are used.
+* If a parameter is defined as `my_param = strcut([])`, then the corresponding preprocessing step is **skipped** and **not executed**. Note that this is the only way to avoid a specific preprocessing step. It is important to know that the main parameter (in the example above called `params`) **must not** be `params = struct([])` (Otherwise simply do not use Automagic!). An example where you can disable MARA ICA is as follows:
+```Matlab
+params = struct('FilterParams', struct('notch', struct('freq', 50), ...
+                                       'high',  struct('freq', 0.5,...
+                                                        'order', []),...
+                                       'low',   struct('freq', 30,...
+                                                         'order',
+                                                         []))),...
+                  'MARAParams',    struct([])
+                   )
+```
+In the example above Filtering parameters is specified, MARA ICA is skipped, and all other parameters are omitted (default values will be used).
+
 A comprehensive description of all parameters is given in the comment section of `preprocess.m`. An example of how to construct all the possible parameters is also given in `RecommendedParameters.m` (Please do not modify this file though).
 
 ## Use an already created project in the command line
