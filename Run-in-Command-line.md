@@ -15,7 +15,7 @@ project.preprocessAll();
 project.interpolateSelected();
 ```
 
-In order to create a new Project, 6 arguments are required. You need to specify the `name` of the Study, `dataFolder` the path where the data is located, `resultsFolder` the path to the folder in which you would like to save the results, `ext` the extension of the EEG data  and finally both parameters for preprocessing and visualisation which are `Params` and `VisualisationParams` in the example above.
+In order to create a new Project, 6 arguments are required. You need to specify the `name` of the project, `dataFolder` the path where the data is located, `resultsFolder` the path to the folder in which you would like to save the results, `ext` the extension of the EEG data  and finally both parameters for preprocessing and visualisation which are `Params` and `VisualisationParams` in the example above.
 
 In the example above, both `Params` and `VisualisationParams` are structures with no fields: `struct()`. This will use the default parameters of the **Automagic** specified in the `DefaultParameters.m`. For more information on how to modify each parameters please see the next section.
 
@@ -45,3 +45,11 @@ params = struct('FilterParams', struct('notch', struct('freq', 50), ...
 The example above specifies only the parameters given to filtering and clean_rawdata(). Any other parameters that are omitted, for example MARA ICA or RPCA, will be replaced by default values defined in `DefaultParameters.m`.
 
 A comprehensive description of all parameters is given in the comment section of `preprocess.m`. An example of how to construct all the possible parameters is also given in `RecommendedParameters.m` (Please do not modify this file though).
+
+## Use an already created project in the command line
+If you have already created a project, using either the GUI or command line, you can still open the project in the command line and manipulate it. Each created project has a corresponding file in the results folder called `project_state.m`. This file has all the relevant information of a project. To load this file, **Automagic** needs to be in your path. Then you simply load the file with `load('project_state.m')`. This file loads a class called Project which is named `self`. You can manipulate this `self` variable exactly as previously explained:
+```Matlab
+self.preprocessAll();
+self.interpolateSelected();
+```
+The above lines will start preprocessing and interpolating the data.
