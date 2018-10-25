@@ -11,7 +11,7 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 
 ![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image1-19.png)
 
-## How to create a new study
+## How to create a new project
 1. Start **Automagic** (as explained above)
 1. Navigate to the drop-down list *Select Project*
 1. Select *Create New Project…*
