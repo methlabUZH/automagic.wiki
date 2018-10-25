@@ -1,3 +1,4 @@
+## Run Automagic from the MATLAB command line without any GUI
 In some cases it is not straightforward to run **Automagic** with a GUI, for example if you would like to run the preprocessing on a remote server. IN this case you could create a Project, run both preprocessing and interpolation from the command line by writing few lines of Matlab script. Of course the quality assessment is not then possible without any GUI and you will have to then open the GUI for this. You can always use the command line and GUI alongside each other by using the `project_state.mat` file that exists in the results folder of each project. 
 Below is an example of a short script which creates a project, starts preprocessing, and finally interpolates the channels that are selected to be interpolated. 
 ```Matlab
