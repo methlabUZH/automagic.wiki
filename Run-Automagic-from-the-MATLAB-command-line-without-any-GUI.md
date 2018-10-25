@@ -1,0 +1,46 @@
+In some cases it is not straightforward to run **Automagic** with a GUI, for example if you would like to run the preprocessing on a remote server. IN this case you could create a Project, run both preprocessing and interpolation from the command line by writing few lines of Matlab script. Of course the quality assessment is not then possible without any GUI and you will have to then open the GUI for this. You can always use the command line and GUI alongside each other by using the `project_state.mat` file that exists in the results folder of each project. 
+Below is an example of a short script which creates a project, starts preprocessing, and finally interpolates the channels that are selected to be interpolated. 
+```Matlab
+
+name = 'commandline_project';
+dataFolder = '/path/to/RAWformat/';
+resultsFolder = '/path/to/RAWformat_results_commandline/';
+ext = '.RAW';
+Params = struct();
+VisualisationParams = struct();
+
+project = Project(name, dataFolder, resultsFolder, ext, Params, VisualisationParams);
+project.preprocessAll();
+project.interpolateSelected();
+```
+
+In order to create a new Project, 6 arguments are required. You need to specify the `name` of the Study, `dataFolder` the path where the data is located, `resultsFolder` the path to the folder in which you would like to save the results, `ext` the extension of the EEG data  and finally both parameters for preprocessing and visualisation which are `Params` and `VisualisationParams` in the example above.
+
+In the example above, both `Params` and `VisualisationParams` are structures with no fields: `struct()`. This will use the default parameters of the **Automagic** specified in the `DefaultParameters.m`. For more information on how to modify each parameters please see the next section.
+
+Once the Project is created, you can simply use public methods to manipulate data. As an example you can start the preprocessing with `project.preprocessAll()` and then interpolate channels with `project.interpolateSelected()`. For an overview of all public methods available please refer to the corresponding code in `Project.m`.
+
+## Parameters
+
+The general convention used by preprocessing parameters are as follows:
+The main function performing the preprocessing is called `preprocess.m`. This function subsequently calls other preprocessing functions, each of which carrying out a different step of the preprocessing. 
+The main parameter given as an argument to `preprocess.m` is a `struct` which has other `struct`s as its fields. Each of this structures then correspond to different parts of the preprocessing. An example of this is as shown below:
+
+```Matlab
+params = struct('FilterParams', struct('notch', struct('freq', 50), ...
+                                       'high',  struct('freq', 0.5,...
+                                                        'order', []),...
+                                       'low',   struct('freq', 30,...
+                                                         'order',
+                                                         []))),...
+                  'CRDParams',    struct('ChannelCriterion',   0.85,...
+                                         'LineNoiseCriterion', 4,...
+                                         'BurstCriterion',     5,...
+                                         'WindowCriterion',    0.25, ...
+                                         'Highpass',           [0.25 0.75])
+                   )
+``` 
+
+The example above specifies only the parameters given to filtering and clean_rawdata(). Any other parameters that are omitted, for example MARA ICA or RPCA, will be replaced by default values defined in `DefaultParameters.m`.
+
+A comprehensive description of all parameters is given in the comment section of `preprocess.m`. An example of how to construct all the possible parameters is also given in `RecommendedParameters.m` (Please do not modify this file though).
