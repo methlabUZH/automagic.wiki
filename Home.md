@@ -1,4 +1,4 @@
-# User Manual - Automagic 1.9 (Oct 2018)
+# User Manual - Automagic 2.0
 
 ## Introduction
 		 	 
