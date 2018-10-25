@@ -32,3 +32,9 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 1. If a specific reference channel is included in your data, please indicate the index of that channel so it is excluded from the bad channel detection. 
 
 By now you could simply press the *Create Project* button and you would have created a new project, ready to be preprocessed. However, before pressing on *Create Project*, you can change the default [**configurations as explained here**](https://github.com/methlabUZH/automagic/wiki/Configurations) for the preprocessing methods that are implemented **Automagic**. 
+
+## Deleting a project 		
+Click on _Delete Project_ in the lower right corner of the study panel. A dialog box will appear. Take responsibility by clicking on *Delete*. 	
+Note: This will only delete the file named `project_state.mat` in the data folder and remove the project from the **Automagic** GUI. You data will remain in both directories data and results folder.
+Please use Finder (Mac), Explorer (Windows) or your Linux equivalent to delete your results folder and/or data folder.
+
