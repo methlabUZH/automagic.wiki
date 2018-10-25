@@ -19,7 +19,7 @@ A typical workflow of using **Automagic** is to
 1. First [create a project](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project) with your raw data and desired [configurations](https://github.com/methlabUZH/automagic/wiki/Configurations). 
 1. Then by clicking on *Run* in the preprocessing section you can start the preprocessing of the data. This action may take considerable amount of time depending on the size of your dataset and preprocessing steps that you have chosen. 
 1. After preprocessing has finished you will be notified with a pop-up message. Now you can either review the data and inspect which channels have been detected as bad channels and how the artifact removal and filtering has changed your raw data using the *Review Data* button or you can interpolate the bad channels straight away by clicking *Interpolate*. 
-1. Finally, you can start the quality assessment of the preprocessing and interpolation. This is explained extensively in [Quality Assessment](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment)
+1. Finally, you can start the quality assessment of the preprocessing and interpolation. This is explained extensively in [Quality Assessment](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment-and-Rating)
 
 
 
