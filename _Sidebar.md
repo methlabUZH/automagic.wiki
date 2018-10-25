@@ -1,0 +1,1 @@
+[Run in command line](https://github.com/methlabUZH/automagic/wiki/Run-in-Command-line)
