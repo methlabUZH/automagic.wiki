@@ -23,8 +23,8 @@ Click on *Configurations* (don’t worry, everything selected is save) to open t
 1. Downsampling Rate
     * The downsampling only affects the visual representation of your data. A higher downsampling rate will shorten loading times and reduce memory need. In general, a downsampling rate of 2 is a good choice.
 1. Confirm your configurations by clicking *OK*.
-1. In the project GUI create your study by clicking the button *Create Project* and a pop up window appears, stating that the Project was successfully created. 
+1. In the project GUI create your project by clicking the button *Create Project* and a pop up window appears, stating that the Project was successfully created. 
 1. Once the configurations are defined and a project is created, all the configurations are fixed and cannot be changed any more to assure that all datasets of a project are identically processed. In contrast to having the configurations fixed, the input files are not, that is, it is always possible to add (or to delete) datasets to a data folder and **Automagic** detects these changes whenever the application is restarted. This guarantees that all EEG files of a project are preprocessed in an identical standardized way.
 
 ## Loading an existing configuration
-In case you would like to create a new project with the exact parameters from another project,  you can simply click on *Load existing configuration…* and then choose the `project_state.mat` file of the project from which you would like to take the parameters. This will load all the configuration parameters to the GUI, where you can also make modifications before creating the study.
+In case you would like to create a new project with the exact parameters from another project,  you can simply click on *Load existing configuration…* and then choose the `project_state.mat` file of the project from which you would like to take the parameters. This will load all the configuration parameters to the GUI, where you can also make modifications before creating the project.
