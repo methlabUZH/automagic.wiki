@@ -6,5 +6,7 @@
     * [Adding or Removing project data](https://github.com/methlabUZH/automagic/wiki/Adding-(Removing)-Data-to-(from)-an-Existing-Project)
     * [Load an existing project](https://github.com/methlabUZH/automagic/wiki/Loading-an-Existing-Project)
     * [Merging Projects](https://github.com/methlabUZH/automagic/wiki/Merging-Projects)
+* [Automagic as an EEGLAB extension](https://github.com/methlabUZH/automagic/wiki/Automagic-as-EEGLAB-extension)
 * [Run in Command Line](https://github.com/methlabUZH/automagic/wiki/Run-in-Command-line)
 * [References](https://github.com/methlabUZH/automagic/wiki/References)
+
