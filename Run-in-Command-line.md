@@ -2,6 +2,7 @@
 In some cases it is not straightforward to run **Automagic** with a GUI, for example if you would like to run the preprocessing on a remote server. In this case you could create a Project, run both preprocessing and interpolation from the command line by writing few lines of Matlab script. Of course the quality assessment is not then possible without any GUI and you will have to open the GUI for this. You can always use the command line and GUI alongside each other by using the `project_state.mat` file that exists in the results folder of each project. 
 Below is an example of a short script which creates a project, starts preprocessing, and finally interpolates the channels that are selected to be interpolated during the preprocessing steps. 
 ```Matlab
+addAutomagicPaths();
 
 name = 'commandline_project';
 dataFolder = '/path/to/RAWformat/';
@@ -65,6 +66,9 @@ A comprehensive description of all parameters is given in the comment section of
 ## Use an already created project in the command line
 If you have already created a project, using either the GUI or command line, you can still open the project in the command line and manipulate it. Each created project has a corresponding file in the results folder called `project_state.m`. This file has all the relevant information of a project. To load this file, **Automagic** needs to be in your path. Then you simply load the file with `load('project_state.m')`. This file loads a class called Project which is named `self`. You can manipulate this `self` variable exactly as previously explained:
 ```Matlab
+addAutomagicPaths();
+
+load('path/to/project/project_state.m');
 self.preprocessAll();
 self.interpolateSelected();
 ```
