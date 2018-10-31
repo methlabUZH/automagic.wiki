@@ -19,6 +19,6 @@ Once you click on _Import Automagic Results..._ you will have a new window where
 
 Then the list box below shows the complete list of the preprocessed files of the corresponding project, where you can select all the files that you would like to import to EEGLAB. You can simply select all by CTRL+A (cmd+A). 
 
-Finally you click on the _OK_ button and all those files will be added to the EEGLAB.
+Finally you click on the _OK_ button and all those files will be added to the EEGLAB GUI and the files are available as individual data sets.
 
 ![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/importGUI.png)
