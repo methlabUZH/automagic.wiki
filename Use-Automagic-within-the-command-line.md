@@ -18,7 +18,7 @@ project.interpolateSelected();
 
 In order to create a new Project, 6 arguments are required. You need to specify the `name` of the project, `dataFolder` the path where the data is located, `resultsFolder` the path to the folder in which you would like to save the results, `ext` the extension of the EEG data  and finally both parameters for preprocessing and visualisation which are `Params` and `VisualisationParams` in the example above.
 
-In the example above, both `Params` and `VisualisationParams` are structures with no fields: `struct()`. This will use the default parameters of the **Automagic** specified in the `DefaultParameters.m`. For more information on how to modify each parameters please see the next section.
+In the example above, both `Params` and `VisualisationParams` are structures with no fields: `struct()`. This will use the default parameters of the **Automagic** specified in the [`DefaultParameters.m`](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line#default-parameters). For more information on how to modify each parameters please see the next section.
 
 Once the Project is created, you can simply use public methods to manipulate data. As an example you can start the preprocessing with `project.preprocessAll()` and then interpolate channels with `project.interpolateSelected()`. For an overview of all public methods available please refer to the corresponding code in `Project.m`.
 
@@ -26,9 +26,10 @@ Once the Project is created, you can simply use public methods to manipulate dat
 
 The general convention used by preprocessing parameters are as follows:
 The main function performing the preprocessing is called `preprocess.m`. This function subsequently calls other preprocessing functions, each of which carrying out a different step of the preprocessing. 
-The main parameter given as an argument to `preprocess.m` is a `struct` which has other `struct`s as its fields. Each of this structures then correspond to different parts of the preprocessing. An example of this is as shown below:
+The main parameter given as an argument to `preprocess.m` is a `struct` which has other `struct`s as its fields. Each of this structures then correspond to different parts of the preprocessing. An **example** of this is as shown below:
 
 ```Matlab
+% This is an example of a parameters to preprocessing
 params = struct('FilterParams', struct('notch', struct('freq', 50), ...
                                        'high',  struct('freq', 0.5,...
                                                         'order', []),...
@@ -43,10 +44,10 @@ params = struct('FilterParams', struct('notch', struct('freq', 50), ...
                    )
 ``` 
 
-The example above specifies only the parameters given to filtering and clean_rawdata(). Any other parameters that are omitted, for example MARA ICA or RPCA, will be replaced by default values defined in `DefaultParameters.m`.
+The example above specifies only the parameters given to filtering and clean_rawdata(). Any other parameters that are omitted, for example MARA ICA or RPCA, will be replaced by default values defined in [`DefaultParameters.m`](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line#default-parameters).
 
 Following convention are used for parameter structures:
-* If a strcuture is not given at all, then the default values defined in `DefaultParameters.m` will be used.
+* If a structure is not given at all, then the default values defined in [`DefaultParameters.m`](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line#default-parameters) will be used.
 * If a parameter is defined as `my_param = strcut()`, then again the default values for that structure are used.
 * If a parameter is defined as `my_param = strcut([])`, then the corresponding preprocessing step is **skipped** and **not executed**. Note that this is the only way to avoid a specific preprocessing step. It is important to know that the main parameter (in the example above called `params`) **must not** be `params = struct([])` (Otherwise simply do not use Automagic!). An example where you can disable MARA ICA is as follows:
 ```Matlab
