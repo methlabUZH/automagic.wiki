@@ -1,6 +1,16 @@
 ## Start **Automagic**
-To run **Automagic**, start Matlab and change your working directory to the unzipped folder `automagic-master/`.
-Type `runAutomagic` and the project GUI will appear:
+To run **Automagic**, start Matlab and change your working directory to the unzipped folder `automagic-master/`:
+```
+>> cd path/to/automagic-master
+```
+   * Please **avoid** adding **Automagic** manually to the Matlab path. Avoid any use of `addpath(genpath('automagic-master'))` or `addpath(genpath('eeglab'))` in order to avoid conflicts.
+
+While your working directory is `augomaic-master`, type 
+```
+>> runAutomagic
+``` 
+in the Matlab command line. **Automagic** will be started, necessary paths will be added to the path, and the project GUI will appear:
+
 
 ![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image6-21.png) 
 
