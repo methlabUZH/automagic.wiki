@@ -3,15 +3,15 @@ You could also use **Automagic** as an EEGLAB extension. This enables importing 
 
 In order to do so, you only need to put the root automagic folder (which is called either `automagic/` or `automagic-Master/`) in the `plugins/` folder of the EEGLAB:
 
-![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/plugin_struct.png)
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/plugin_struct.png" width="400">
 
 After starting EEGLAB you will see a new menu called *Automagic*:
 
-![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/eeglab_menu.png)
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/eeglab_menu.png" width="400">
 
 From there you can either select _Open Automagic..._ which simply starts *Automagic*, or select _Import Automagic Results..._
 
-![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/automagic_menue.png)
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/automagic_menue.png" width="400">
 
 ## Import Automagic Results to EEGLAB
 
@@ -21,4 +21,4 @@ Then the list box below shows the complete list of the preprocessed files of the
 
 Finally you click on the _OK_ button and all those files will be added to the EEGLAB GUI and the files are available as individual data sets.
 
-![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/importGUI.png)
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/importGUI.png" width="400">
