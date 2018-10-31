@@ -22,4 +22,11 @@ A typical workflow of using **Automagic** is to
 1. Finally, you can start the quality assessment of the preprocessing and interpolation. This is explained extensively in [Quality Assessment](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment-and-Rating)
 
 
+## Automagic as an EEGLab extension (plugin)
+**Automagic** can be started from within the EEGLab GUI. From there you could also import your preprocessing results easily to the EEGLab GUI for further analysis. [Here is how](https://github.com/methlabUZH/automagic/wiki/Automagic-as-EEGLAB-extension). 
 
+## Using Automagic within the Matlab commandline without any GUI
+Sometimes it is more convenient to run Automagic from the command line. [Here is how](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line).
+
+## Using the preprocessing code independently for your own project
+You could also use **only** the preprocessing code for your own projects or modify it. [Here is how](https://github.com/methlabUZH/automagic/wiki/Standalone-preprocessing-code)
