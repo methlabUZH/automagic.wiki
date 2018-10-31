@@ -11,15 +11,17 @@ While your working directory is `augomaic-master`, type
 ``` 
 in the Matlab command line. **Automagic** will be started, necessary paths will be added to the path, and the project GUI will appear:
 
-
-![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image6-21.png) 
+ 
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image6-21.png" width="600">
 
 ## **Automagic** directory hierarchy
-Automagic assumes that EEG recordings are stored within a folder of each subject. Each subject is stored in a data folder: ![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image3-17.png)
+Automagic assumes that EEG recordings are stored within a folder of each subject. Each subject is stored in a data folder: 
+
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image3-17.png" width="400">
 
 The preprocessed data is stored in the results folder and contains for each EEG file one preprocessed EEG file (i.e. `gip_Sub-01-task-rest-EEG-01.mat`), reduced EEG file (`reduced_Sub-01-task-rest-EEG-01.mat`),  methods logfile(`Sub-01-task-rest-EEG-01_log.txt`), visual output (`Sub-01-task-rest-EEG-01.jpg`), one visual output of the original file (1Hz filtered, `Sub-01-task-rest-EEG-01_orig.jpg`), and one file with the data after all preprocessing steps (if the option *save a .mat file is activated*):
 
-![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image1-19.png)
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image1-19.png" width="400">
 
 ## How to create a new project
 1. Start **Automagic** (as explained above)
