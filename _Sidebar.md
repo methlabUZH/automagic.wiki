@@ -8,5 +8,6 @@
     * [Merging Projects](https://github.com/methlabUZH/automagic/wiki/Merging-Projects)
 * [Automagic as an EEGLAB extension](https://github.com/methlabUZH/automagic/wiki/Automagic-as-EEGLAB-extension)
 * [Use Automagic within the command line](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line)
+* [Standalone preprocessing code](https://github.com/methlabUZH/automagic/wiki/Standalone-preprocessing-code)
 * [References](https://github.com/methlabUZH/automagic/wiki/References)
 
