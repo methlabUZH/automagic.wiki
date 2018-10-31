@@ -68,10 +68,10 @@ A comprehensive description of all parameters is given in the comment section of
 Default parameters used for preprocessing are specified in [DefaultParameters.m](https://github.com/methlabUZH/automagic/blob/master/preprocessing/DefaultParameters.m). 
 
 The steps below are used by default:
-* PREP 
-* MARA ICA
-* EOG regression
-* Interpolation
+* **PREP**
+* **MARA ICA**
+* **EOG regression**
+* **Interpolation**
 
 ## Use an already created project in the command line
 If you have already created a project, using either the GUI or command line, you can still open the project in the command line and manipulate it. Each created project has a corresponding file in the results folder called `project_state.m`. This file has all the relevant information of a project. To load this file, **Automagic** needs to be in your path. Then you simply load the file with `load('project_state.m')`. This file loads a class called Project which is named `self`. You can manipulate this `self` variable exactly as previously explained:
