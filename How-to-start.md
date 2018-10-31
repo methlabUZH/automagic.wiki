@@ -1,5 +1,5 @@
 ## Start **Automagic**
-To run **Automagic**, start Matlab and change your working directory to the unzipped folder (automagic-master)
+To run **Automagic**, start Matlab and change your working directory to the unzipped folder `automagic-master/`.
 Type `runAutomagic` and the project GUI will appear:
 
 ![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image6-21.png) 
