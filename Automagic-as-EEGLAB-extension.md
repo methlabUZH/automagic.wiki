@@ -9,7 +9,7 @@ After starting EEGLAB you will see a new menu called *Automagic*:
 
 ![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/eeglab_menu.png)
 
-From there you can either select choose to _Open Automagic..._ which simply starts *Automagic*, or select _Import Automagic Results..._
+From there you can either select _Open Automagic..._ which simply starts *Automagic*, or select _Import Automagic Results..._
 
 ![](https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/automagic_menue.png)
 
