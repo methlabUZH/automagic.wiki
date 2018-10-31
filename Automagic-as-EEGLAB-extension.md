@@ -1,5 +1,5 @@
 ## How to start
-You could also use **Automagic** as an EEGLAB extension. This will allow you specially to import the preprocessed files easily to EEGLAB for further analysis.
+You could also use **Automagic** as an EEGLAB extension. This enables importing preprocessed files (from **Automagic**) into EEGLAB for further analysis
 
 In order to do so, you only need to put the root automagic folder (which is called either `automagic/` or `automagic-Master/`) in the `plugins/` folder of the EEGLAB:
 
