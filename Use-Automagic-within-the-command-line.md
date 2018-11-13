@@ -101,6 +101,26 @@ The steps below are used by default:
 * **MARA ICA**
 * **EOG regression**
 
+## Import/Use parameters from another project
+If you have a similar project and would like to start a preprocessing with exactly the same parameters, you need to first lad the `project_state.m` of your previous project from which you'd like to import the parameters. Each created project has a corresponding file in the results folder called `project_state.m`. This file has all the relevant information of a project. After loading this file into Matlab, you can used the field `.params` for your new project:
+```Matlab
+addAutomagicPaths();
+
+load('path/to/project/project_state.m'); % This loads object self of class Project.m into the working space
+params = self.params;
+
+% Nexts steps are as explained in the previous steps where you create the new project, but this time with the imported parameters 
+name = 'commandline_project';
+dataFolder = '/path/to/RAWformat/';
+resultsFolder = '/path/to/RAWformat_results_commandline/';
+ext = '.RAW';
+VisualisationParams = struct();
+
+project = Project(name, dataFolder, resultsFolder, ext, Params, VisualisationParams);
+project.preprocessAll();
+project.interpolateSelected();
+```
+
 ## Use an already created project in the command line
 If you have already created a project, using either the GUI or command line, you can still open the project in the command line and manipulate it. Each created project has a corresponding file in the results folder called `project_state.m`. This file has all the relevant information of a project. To load this file, **Automagic** needs to be in your path. Then you simply load the file with `load('project_state.m')`. This file loads a class called Project which is named `self`. You can manipulate this `self` variable exactly as previously explained:
 ```Matlab
