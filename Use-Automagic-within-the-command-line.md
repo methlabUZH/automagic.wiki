@@ -108,7 +108,7 @@ addAutomagicPaths();
 
 load('path/to/project/project_state.m'); % This loads object self of class 
                                          % Project.m into the working space
-params = self.params;
+Params = self.params;
 
 % Nexts steps are as explained in the previous steps where you create the 
 % new project, but this time with the imported parameters 
