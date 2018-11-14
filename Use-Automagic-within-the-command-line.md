@@ -91,7 +91,7 @@ params = struct('FilterParams', struct('notch', struct('freq', 50), ...
 ```
 In the example above Filtering parameters is specified, MARA ICA is skipped, and all other parameters are omitted (default values will be used).
 
-A comprehensive description of all parameters is given in the comment section of `preprocess.m`. An example of how to construct all the possible parameters is also given in [`RecommendedParameters.m`](https://github.com/methlabUZH/automagic/blob/master/preprocessing/RecommendedParameters.m) (Please do not modify this file though).
+A comprehensive description of all parameters is given in the comment section of `preprocess.m`. An example of how to construct all the possible parameters is also given in [`RecommendedParameters.m`](https://github.com/methlabUZH/automagic/blob/master/preprocessing/RecommendedParameters.m) (Please do not modify this file though) or the first example above (the template).
 
 ## Default Parameters
 Default parameters used for preprocessing are specified in [DefaultParameters.m](https://github.com/methlabUZH/automagic/blob/master/preprocessing/DefaultParameters.m). 
