@@ -2,16 +2,28 @@
 
 ### Read from BIDS folder structure
 The image below demonstrates how the BIDS folder structure of the input data should look like. For all the details of the BIDS format please look at their [specification](http://bids.neuroimaging.io/bids_spec.pdf).
-_TODO_
 
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/BIDSstructure.png?raw=true" width="400">
 
-Once your data is stored in this format, [run **Automagic**](https://github.com/methlabUZH/automagic/wiki/How-to-start#start-automagic), and [create a new project](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project) with your desired [configuration](https://github.com/methlabUZH/automagic/wiki/Configurations) where you choose the data folder to be the folder containing your dataset organised in BIDS format. If the project is created successfully, you can see **Automagic** recognising the number of subjects and files in your data folder. In this example we let the configuration to be the default configuration recommended by **Automagic** by not modifying anything. We choose our dataset _TODO_. Therefor we need to _TODO_.
- 
+Once your data is stored in this format, [run **Automagic**](https://github.com/methlabUZH/automagic/wiki/How-to-start#start-automagic), and [create a new project](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project) with your desired [configuration](https://github.com/methlabUZH/automagic/wiki/Configurations) where you choose the data folder to be the folder containing your dataset organised in BIDS format. If the project is created successfully, you can see **Automagic** recognising the number of subjects and files in your data folder. In this example we let the configuration to be the default configuration recommended by **Automagic** by not modifying anything. We choose a dataset that is obtained with respect to EGI specification. Therefore we need to simply select the _EGI_ checkbox in the _EEG System_ section.
+
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/project-panel.png?raw=true" width="600">
+
 ### Start EEG preprocessing
 Once the project is created, you can start the preprocessing by simply clicking on _Run_ button in the _Pre-processing_ section at the right side of the GUI. This may take a long time depending on type of the preprocessing you chose and the size of your dataset.
+
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/preprocessing-panel.png?raw=true" width="200">
 
 ### Interpolation and quality assessment
 After preprocessing, for each file there maybe several channels marked as bad channels, and you may want to interpolate them. Clicking on _Interpolate All_ button starts interpolation of all the channels selected to be interpolated. Additionally you can open the _Data viewer_ or/and _Quality classification_ window where you can observe the dataset visually and [assess the quality](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment-and-Rating). 
 
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/quality-rating.png?raw=true" width="400">
+
 ## Finalise and export to BIDS folder structure
-Once you are totally done with preprocessing and quality assessment, if you have changed any quality assessment configuration, you should click on the _Commit Rating_ button of the _Quality classification_ window to finalise your study. Then by clicking _Export data to BIDS format_ you can export results files including EEG, log files, jpegs, etc. to another selected folder in BIDS structure. The exported results will be saved in a folder called `derivatives/` as specified in BIDS. The results then will be stored in `derivatives/automagic-pipeline`. For each subject there will be a corresponding log file and json file. The log file is a text file describing the preprocessing steps carried out on the EEG file. The json file contains the same information but more machine readable and complied to BIDS specification. Additionally, in `derivatives/code` you can find the code which will reproduce the exact preprocessing with the same parameters. This code however will not reproduce changes made in the quality assessment step.
+Once you are totally done with preprocessing and quality assessment, if you have changed any quality assessment configuration, you should click on the _Commit Rating_ button of the _Quality classification_ window to finalise your study. Then by clicking _Export data to BIDS format_ you can export results files including EEG, log files, jpegs, etc. to another selected folder in BIDS structure. The exported results will be saved in a folder called `derivatives/` as specified in BIDS. 
+
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/epxort-to-bids.png?raw=true" width="400">
+
+The results then will be stored in `derivatives/automagic-pipeline`. For each subject there will be a corresponding log file and json file. The log file is a text file describing the preprocessing steps carried out on the EEG file. The json file contains the same information but more machine readable and complied to BIDS specification. Additionally, in `derivatives/code` you can find the code which will reproduce the exact preprocessing with the same parameters. This code however will not reproduce changes made in the quality assessment step.
+
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/BIDSderivatives.png?raw=true" width="400">
