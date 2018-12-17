@@ -28,12 +28,12 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 1. Navigate to the drop-down list *Select Project*
 1. Select *Create New Project…*
 1. Name your project 
+1. Provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, ...). 
 1. Choose the Data folder (where the raw data is)
 1. Optional. Choose the Results folder where you want to save your preprocessed data
-1. Choose the EEG System that was used to record your data:
-    * You always have to provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, ...). 
-    * For Electrical geodesics (EGI HCGSN) recordings with 128 and 256 channels (or if the reference is included 129 and 257 respectively), various information is preset, as explained below 
-    * If you are working with another EEG system select *Other...*  
+1. Choose the EEG System that was used to record your data: 
+    * Select *EGI* For Electrical geodesics (EGI HCGSN) recordings with 128 and 256 channels (or if the reference is included 129 and 257 respectively). In this case various information is already preset and you don't need to follow the next steps below.
+    * If you are however working with another EEG system select *Other...*  
  Note, that Automagic supports the formats that are supported by EEGLAB.
 1. By typing the channel indices (not the labels!) into the field *Exclude* you can exclude channels from further processing 
 1. Set the channel location file:
