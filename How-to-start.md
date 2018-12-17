@@ -12,7 +12,7 @@ While your working directory is `augomaic-master`, type
 in the Matlab command line. **Automagic** will be started, necessary paths will be added to the path, and the project GUI will appear:
 
  
-<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image6-21.png" width="600">
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/mainGUI.png" width="600">
 
 ## **Automagic** directory hierarchy
 Automagic assumes that EEG recordings are stored within a folder of each subject. Each subject is stored in a data folder: 
