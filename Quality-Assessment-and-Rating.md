@@ -2,7 +2,7 @@
 
 The quality assessment GUI gives an overview of each dataset that has been preprocessed.
 
-![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image2-25.png)
+![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/ratingGUI.png)
 
 * The data is plotted as a heatmap (MATLABs `imagesc` plot) with time points on the x axis and channels on the y axis. The color of each data point reflects the voltage magnitude. As artifacts are typically of higher amplitude than the EEG signal of interest, red and blue data points that stand out of the mostly green data points typically indicate some sort of noise.
     * The color scaling (by default fixed to a range of -100 to 100 mV) can be changed with the scrollbar in the lower right corner. The optimal values might differ between recording systems.
