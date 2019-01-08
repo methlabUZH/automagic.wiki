@@ -33,9 +33,9 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 1. Optional. Choose the Results folder where you want to save your preprocessed data
 1. Choose the EEG System that was used to record your data: 
     * Select *EGI* For Electrical geodesics (EGI HCGSN) recordings with 128 and 256 channels (or if the reference is included 129 and 257 respectively). In this case various information is already preset and you don't need to follow the next steps below.
-    * If you are however working with another EEG system select *Other...*  
+    * If you are however working with another EEG system deselect *EGI*.  
  Note, that Automagic supports the formats that are supported by EEGLAB.
-1. By typing the channel indices (not the labels!) into the field *Exclude* you can exclude channels from further processing 
+1. By typing the channel indices (not the labels!) into the field *Exclude channels* you can exclude channels from further processing 
 1. Set the channel location file:
     * Unless your data contains an EEGLAB EEG structure with channel locations (`EEG.chanlocs`) included (or is an EGI file (128(+1) and 256(+1) channels)), you need to provide a file supported by EEGLAB `pop_chanedit` function, in which channel locations are specified.
     * The *Channel location file* (with the full path).
