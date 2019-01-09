@@ -28,20 +28,17 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 1. Navigate to the drop-down list *Select Project*
 1. Select *Create New Project…*
 1. Name your project 
-1. Provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, ...). 
+1. Provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, `.edf` ...). 
 1. Choose the Data folder (where the raw data is)
 1. Optional. Choose the Results folder where you want to save your preprocessed data
-1. Choose the EEG System that was used to record your data: 
-    * Select *EGI* For Electrical geodesics (EGI HCGSN) recordings with 128 and 256 channels (or if the reference is included 129 and 257 respectively). In this case various information is already preset and you don't need to follow the next steps below.
-    * If you are however working with another EEG system deselect *EGI*.  
- Note, that Automagic supports the formats that are supported by EEGLAB.
 1. By typing the channel indices (not the labels!) into the field *Exclude channels* you can exclude channels from further processing 
 1. Set the channel location file:
     * Unless your data contains an EEGLAB EEG structure with channel locations (`EEG.chanlocs`) included (or is an EGI file (128(+1) and 256(+1) channels)), you need to provide a file supported by EEGLAB `pop_chanedit` function, in which channel locations are specified.
     * The *Channel location file* (with the full path).
-    * The *Channel location file type* must specify the type of the file as required by `pop_chanedit` (eg. `.sfp`).
+    * The *Channel location file type* must specify the type of the file as required by `pop_chanedit` (eg. `.sfp`, `.xyz`, etc.).
 1. Indicate the sampling rate in Hz unless it is indicated in the EEG structure (`EEG.srate`). This is specially the case for `.txt` formats where there is no sampling rate in the structure.
 1. If a specific reference channel is included in your data, please indicate the index of that channel so it is excluded from the bad channel detection. 
+1. Please note that if you have Electrical geodesics (EGI HCGSN) recordings with 128 and 256 channels (or if the reference is included 129 and 257 respectively) you can select the default recommended values for all the above steps by simply choosing _Use presets of Langer lab for EGI (HCGSN)_.
 
 By now you could simply press the *Create Project* button and you would have created a new project, ready to be preprocessed. However, before pressing on *Create Project*, you can change the default [**configurations as explained here**](https://github.com/methlabUZH/automagic/wiki/Configurations) for the preprocessing methods that are implemented **Automagic**. 
 
