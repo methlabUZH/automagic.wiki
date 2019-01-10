@@ -44,3 +44,5 @@ Finally you can confirm your configurations by clicking *OK*. In the project GUI
 
 ## Loading an existing configuration
 In case you would like to create a new project with the exact parameters from another project,  you can simply click on *Load existing configuration…* and then choose the `project_state.mat` file of the project from which you would like to take the parameters. This will load all the configuration parameters to the GUI, where you can also make modifications before creating the project.
+
+If you are curious about the `project_state.mat`, take a look [here](https://github.com/methlabUZH/automagic/wiki/State-files).
