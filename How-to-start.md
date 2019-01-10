@@ -17,7 +17,7 @@ in the Matlab command line. **Automagic** will be started, necessary paths will 
 ## **Automagic** directory hierarchy
 Data folder must follow a restrict structure so that **Automagic** can read EEG recordings. Except the [BIDS folder structure](https://github.com/methlabUZH/automagic/wiki/BIDS-integration) that is also integrated, the default folder structure of **Automagic** is as follows: 
 
-The root data folder (ie. `path/to/Study`) contains only **folders** each of which corresponding to a _Subject_ (ie. `path/to/Study/Subject01`). Each _Subject_ then contains the recording EEG files (ie. `path/to/Study/Subject01/Sub-01-task-rest-EEG-01.set`). Note that the root folder `path/to/Study` should not contain any other file or folder except the _Subject_s. However, the subject folder itself `path/to/Study/Subject01` can contain multiple other files such as images, etc. The way **Automagic** recognises the recording files out of the other files is using the file extension provided at the project creation (see [next section](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project)). You are free to name all files and folders to anything you would like. 
+The root data folder (e.g. `path/to/Study`) contains only **folders** each of which corresponding to a _Subject_ (e.g. `path/to/Study/Subject01`). Each _Subject_ then contains the recording EEG files (e.g. `path/to/Study/Subject01/Sub-01-task-rest-EEG-01.set`). Note that the root folder `path/to/Study` should not contain any other file or folder except the _Subject_s. However, the subject folder itself `path/to/Study/Subject01` can contain multiple other files such as images, etc. The way **Automagic** recognises the recording files out of the other files is using the file extension provided at the project creation (see [next section](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project)). You are free to name all files and folders to anything you would like. 
 
 
 Image below illustrates this structure:
@@ -70,9 +70,9 @@ If you believe any important file type is missing please let us know.
 Sometimes you may want to carry out the preprocessing on only a subset of the EEG channels and not all of them. In **Automagic** you can always write down the indices of these EEG channels in the _Exclude channels_ section.
 
 ### Channel location
-It is important for *Automagic* to provide a correct channel location where for each channel in the `EEG.data` data structure a corresponding location in `EEG.chanlocs` exists. A channel location can be provided in either of the two following ways:
-1. The EEG structure that is loaded has already a `.chanlocs` field with all the location information in it. In this case there is no need of providing a path to the channel location file or even its file type/extension.
-1. Otherwise you could simply provide **Automagic** with the full path to the channel location (ie. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (ie. `.sfp`, `.xyz`).
+It is important for **Automagic** to provide a correct channel location where for each channel in the `EEG.data` data structure a corresponding location in `EEG.chanlocs` exists. A channel location can be provided in either of the two following ways:
+1. The EEG structure that is loaded has already a `.chanlocs` field with all the location information in it. In this case there is no need of providing a path to the channel location file or even its file type/extension and those fields can be left empty.
+1. Otherwise you could simply provide **Automagic** with the full path to the channel location (e.g. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (e.g. `.sfp`, `.xyz`).
 
 * **Important note**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations.
 
