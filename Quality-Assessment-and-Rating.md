@@ -18,7 +18,7 @@ The quality assessment GUI gives an overview of each dataset that has been prepr
 
 ## Quality Rating
 
-![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image5-27.png)
+![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/qualityRating.png)
 
 The quality classification GUI allows to categorize data into **Good**, **Ok** and **Bad** datasets. This should serve as an objective way of including / excluding datasets into further analyses. Currently four quality measures are computed which all reflect ratios (range from 0 to 1): 
 1. The *overall high amplitude (OHA)* measure reflects the ratio of data points (i.e. channels x timepoints) that have a higher absolute voltage magnitude of x mV, where x reflects a vector of voltage magnitude thresholds (set in the configurations).
