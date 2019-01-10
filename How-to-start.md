@@ -22,13 +22,13 @@ The root data folder (e.g. `path/to/Study`) contains only **folders** each of wh
 
 Image below illustrates this structure:
 
-<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image3-17.png" width="400">
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/dataFolderStructure.png" width="400">
 
 * Tip: Instead of a file extension such as `.set`, you can provide **Automagic** a _mask_ such as `EEG-01.set` where in our example will tell **Automagic** to consider only the first runs of each subjects. This feature can be helpful in some scenarios where you have many recordings with the same extension but you need to choose only a subset of them. Please note that this _mask_ only works for the end of the file name where the extension is provided. 
 
 The preprocessed data is stored in the results folder and contains for each EEG file one preprocessed EEG file (i.e. `gip_Sub-01-task-rest-EEG-01.mat`), reduced EEG file (`reduced_Sub-01-task-rest-EEG-01.mat`),  methods logfile(`Sub-01-task-rest-EEG-01_log.txt`), visual output (`Sub-01-task-rest-EEG-01.jpg`), one visual output of the original file (1Hz filtered, `Sub-01-task-rest-EEG-01_orig.jpg`), and one file with the data after all preprocessing steps (if the option *save a .mat file is activated*):
 
-<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image1-19.png" width="400">
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/resultsFolderStructure.png" width="400">
 
 ## How to create a new project
 Below are the steps to take in order to create a new project. Some steps are then explained in more details in the following subsections. 
