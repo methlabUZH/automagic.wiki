@@ -14,6 +14,8 @@ in the Matlab command line. **Automagic** will be started, necessary paths will 
  
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/mainGUI.png" width="600">
 
+By clicking on question marks anywhere in the GUI, you will be directed to different sections of this wiki for more help.
+
 ## **Automagic** directory hierarchy
 Data folder must follow a restrict structure so that **Automagic** can read EEG recordings. Except the [BIDS folder structure](https://github.com/methlabUZH/automagic/wiki/BIDS-integration) that is also integrated, the default folder structure of **Automagic** is as follows: 
 
