@@ -7,3 +7,5 @@ The second option can be used to load any **Automagic** project:
 1. A browser window will open. Navigate to the existing data folder.
 1. Select and open the file named `project_state.mat`
 1. Indicate the folder with the data
+
+If you are curious about the `project_state.mat`, take a look [here](https://github.com/methlabUZH/automagic/wiki/State-files).
