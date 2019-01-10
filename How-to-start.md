@@ -31,7 +31,7 @@ Below are the steps to take in order to create a new project. Some steps are the
 1. Select *Create New Project…*
 1. Name your project 
 1. Provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, `.edf` ...). 
-1. Choose the Data folder (where the raw data is located). This folder must have the structure explained in the previous section. In addition to this, the BIDS folder structure is also admissible.
+1. Choose the Data folder (where the raw data is located). This folder must have the structure as explained in the [previous section](https://github.com/methlabUZH/automagic/wiki/How-to-start#automagic-directory-hierarchy). In addition to this, the [BIDS folder structure](https://github.com/methlabUZH/automagic/wiki/BIDS-integration) is also admissible.
 1. Optional. **Automagic** suggests a new path to save the result files based on the selected *Data Folder*. You can however change this to any other path by choosing the _Results folder_.
 1. By typing the channel indices (not the labels!) into the field *Exclude channels* you can exclude channels from further processing 
 1. Set the channel location file:
@@ -47,7 +47,7 @@ By now you could simply press the *Create Project* button and you would have cre
 If the steps above are ambiguous or you are simply curious to know more, following subsections explain in more detail:
 
 ### File extension
-Currently **Automagic** uses five different functions to read files with different extensions. For `.mat` EEG files, `load()` the usual built-in function of MATLAB is used. For `.txt` files `pop_importdata('dataformat','ascii', ...)` is used. `pop_loadset` is used to load `.set` files and `pop_biosig` is used for `.edf` file formats. Finally any other extension will be read through `pop_fileio`.
+Currently **Automagic** uses five different functions to read files with different extensions. For `.mat` EEG files, `load()` the usual built-in function of MATLAB is used. For `.txt` files `pop_importdata('dataformat','ascii', ...)` is used. `pop_loadset` is used to load `.set` files and `pop_biosig` is used for `.edf` file formats. Finally any other extension will be read through `pop_fileio`. If the extension is not supported by `pop_fileio` an error will occur.
 
 | extension               | function      |
 | -------------           |:-------------:|
@@ -56,7 +56,19 @@ Currently **Automagic** uses five different functions to read files with differe
 | `.set`                  | `pop_loadset(...)`                               |
 | `.edf`                  | `pop_biosig(...)`                                |
 | `.raw`, `.dat`, etc.    | `pop_fileio(...)`                                |
+
 If you believe any important file type is missing please let us know.
+
+### Exclude channels
+Sometimes you may want to carry out the preprocessing on only a subset of the EEG channels and not all of them. In **Automagic** you can always write down the indices of these EEG channels in the _Exclude channels_ section.
+
+* **Important note** It is important for *Automagic* to provide a correct channel location (either the path to the channel location or having it as an EEG attribute (`EEG.chanlocs`)) where for each channel in the `EEG.data` data structure a corresponding location exists. If however `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field so that "it works".
+
+### Channel location
+
+### Reference channel
+
+### Preset values of Langer lab 
 
 ## Deleting a project 		
 Click on _Delete Project_ in the lower right corner of the study panel. A dialog box will appear. Take responsibility by clicking on *Delete*.
