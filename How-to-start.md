@@ -62,13 +62,28 @@ If you believe any important file type is missing please let us know.
 ### Exclude channels
 Sometimes you may want to carry out the preprocessing on only a subset of the EEG channels and not all of them. In **Automagic** you can always write down the indices of these EEG channels in the _Exclude channels_ section.
 
-* **Important note** It is important for *Automagic* to provide a correct channel location (either the path to the channel location or having it as an EEG attribute (`EEG.chanlocs`)) where for each channel in the `EEG.data` data structure a corresponding location exists. If however `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field so that "it works".
-
 ### Channel location
+It is important for *Automagic* to provide a correct channel location where for each channel in the `EEG.data` data structure a corresponding location in `EEG.chanlocs` exists. A channel location can be provided in either of the two following ways:
+1. The EEG structure that is loaded has already a `.chanlocs` field with all the location information in it. In this case there is no need of providing a path to the channel location file or even its file type/extension.
+1. Otherwise you could simply provide **Automagic** with the full path to the channel location (ie. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (ie. `.sfp`, `.xyz`).
+
+* **Important note**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations.
 
 ### Reference channel
+Although reference channel is used nowhere in the preprocessing part, **Automagic ** still needs to know where the reference channel is. If the reference channel is already in your `EEG.data` structure, you need to simply choose the option `Has already a reference channel` and provide the index of that channel in your dataset. 
+However if this is not the case, then you need to choose to add a new reference if your channel location file has already a location for the reference channel. As an example for the case of EGI the location of `Cz` channel is already in the `EEG.chanlocs` so we need to select the option `Add a new reference channel` where a new channel of zeros will be added to the `EEG.data`. Otherwise you can simply choose non-scalp reference channels where no reference channel is the `EEG.data` is assumed.
 
-### Preset values of Langer lab 
+### Preset values of Langer lab
+The recorded data in our lab are in EGI format (Electrical geodesics). For this specific case we have some default preset values. By choosing this option you can simply ignore filling few of the above sections such as channel location, exclude channels and reference channel. The following values are then used in these cases:
+
+#### 128 channels
+In this case channel location `GSN-HydroCel-129.sfp` is used. A new reference channel with zeros is added as the last channel `Cz`.
+The following channels are excluded from preprocessing:
+
+
+#### 256 channels
+In this case channel location `GSN-HydroCel-257.sfp` is used. A new reference channel with zeros is added as the last channel `Cz`.
+The following channels are excluded from preprocessing:
 
 ## Deleting a project 		
 Click on _Delete Project_ in the lower right corner of the study panel. A dialog box will appear. Take responsibility by clicking on *Delete*.
