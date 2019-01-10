@@ -77,7 +77,7 @@ It is important for *Automagic* to provide a correct channel location where for 
 * **Important note**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations.
 
 ### Reference channel
-Although reference channel is used nowhere in the preprocessing part, **Automagic ** still needs to know where the reference channel is. If the reference channel is already in your `EEG.data` structure, you need to simply choose the option `Has already a reference channel` and provide the index of that channel in your dataset. 
+Although reference channel is used nowhere in the preprocessing part, **Automagic** still needs to know where the reference channel is. If the reference channel is already in your `EEG.data` structure, you need to simply choose the option `Has already a reference channel` and provide the index of that channel in your dataset. 
 However if this is not the case, then you need to choose to add a new reference if your channel location file has already a location for the reference channel. As an example for the case of EGI the location of `Cz` channel is already in the `EEG.chanlocs` so we need to select the option `Add a new reference channel` where a new channel of zeros will be added to the `EEG.data`. Otherwise you can simply choose non-scalp reference channels where no reference channel is the `EEG.data` is assumed.
 
 ### Preset values of Langer lab
