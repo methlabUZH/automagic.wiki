@@ -79,11 +79,12 @@ The recorded data in our lab are in EGI format (Electrical geodesics). For this 
 #### 128 channels
 In this case channel location `GSN-HydroCel-129.sfp` is used. A new reference channel with zeros is added as the last channel `Cz`.
 The following channels are excluded from preprocessing:
-
+`48 49 56 63 68 73 81 88 94 99 107 113 119`
 
 #### 256 channels
 In this case channel location `GSN-HydroCel-257.sfp` is used. A new reference channel with zeros is added as the last channel `Cz`.
 The following channels are excluded from preprocessing:
+`67 73 82 91 92 102 111 120 133 145 165 174 187 199 208 209 216 217 218 219 225 227 228 229 231 232 233 235 236 237 239 240 242 243 245 246 247 249 250 251 253 254 255 256`
 
 ## Deleting a project 		
 Click on _Delete Project_ in the lower right corner of the study panel. A dialog box will appear. Take responsibility by clicking on *Delete*.
