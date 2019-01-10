@@ -2,7 +2,7 @@
 
 Click on *Configurations* (don’t worry, everything selected is save) to open the configurations GUI:
 
-![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/SettingsGUI.png)
+![](https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/settingsGUI.png)
 
 ### Bad channel detection
 **Automagic** offers several methods to detect bad channels that are later interpolated. Typically, either [PREP](http://vislab.github.io/EEG-Clean-Tools/) (Bigdely-Shamlo et al. 2015) or the [clean_rawdata()](http://sccn.ucsd.edu/eeglab/plugins/clean_rawdata0.34.zip) pipelines work very well, so we recommend to choose either of them. We noticed that artifact subspace reconstruction (ASR) in the clean_rawdata() not always yields replicable outcomes, but it might work for your data, so just test it before applying it to your data! An additional method is implemented that searches for residual bad channels after having run the entire preprocessing pipeline. It catches the rare cases when the other pipelines missed a channel with high variance.
