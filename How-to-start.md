@@ -72,7 +72,7 @@ Sometimes you may want to carry out the preprocessing on only a subset of the EE
 ### Channel location
 It is important for **Automagic** to provide a correct channel location where for each channel in the `EEG.data` data structure a corresponding location in `EEG.chanlocs` exists. A channel location can be provided in either of the two following ways:
 1. The EEG structure that is loaded has already a `.chanlocs` field with all the location information in it. In this case there is no need of providing a path to the channel location file or even its file type/extension and those fields can be left empty.
-1. Otherwise you could simply provide **Automagic** with the full path to the channel location (e.g. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (e.g. `.sfp`, `.xyz`).
+1. Otherwise you could simply provide **Automagic** with the full path to the channel location (e.g. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (e.g. `.sfp`, `.xyz`). To load the channel location from this file **Automagic** uses the function `pop_chanedit`. This implies that all files and formats supported by `pop_chanedit` are also supported here.
 
 * **Important note**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations.
 
