@@ -17,7 +17,7 @@ Once the project is created, you can start the preprocessing by simply clicking 
 ### Interpolation and quality assessment
 After preprocessing, for each file there maybe several channels marked as bad channels, and you may want to interpolate them. Clicking on _Interpolate All_ button starts interpolation of all the channels selected to be interpolated. Additionally you can open the _Data viewer_ or/and _Quality classification_ window where you can observe the dataset visually and [assess the quality](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment-and-Rating). 
 
-<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/quality-rating.png?raw=true" width="400">
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/qualityAssessment.png?raw=true" width="400">
 
 ## Finalise and export to BIDS folder structure
 Once you are totally done with preprocessing and quality assessment, if you have changed any quality assessment configuration, you should click on the _Commit Rating_ button of the _Quality classification_ window to finalise your study. Then by clicking _Export data to BIDS format_ you can export results files including EEG, log files, jpegs, etc. to another selected folder in BIDS structure. The exported results will be saved in a folder called `derivatives/` as specified in BIDS. 
