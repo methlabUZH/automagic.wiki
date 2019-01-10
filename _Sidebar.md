@@ -2,6 +2,7 @@
 * [How to start](https://github.com/methlabUZH/automagic/wiki/How-to-start)
 * [Configurations](https://github.com/methlabUZH/automagic/wiki/Configurations)
 * [Quality Assessment and Rating](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment-and-Rating)
+* [State files](https://github.com/methlabUZH/automagic/wiki/State-files)
 * [BIDS integration](https://github.com/methlabUZH/automagic/wiki/BIDS-integration)
 * More features
     * [Adding or Removing project data](https://github.com/methlabUZH/automagic/wiki/Adding-(Removing)-Data-to-(from)-an-Existing-Project)
