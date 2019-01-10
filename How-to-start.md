@@ -15,9 +15,16 @@ in the Matlab command line. **Automagic** will be started, necessary paths will 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/mainGUI.png" width="600">
 
 ## **Automagic** directory hierarchy
-Automagic assumes that EEG recordings are stored within a folder of each subject. Each subject is stored in a data folder: 
+Data folder must follow a restrict structure so that **Automagic** can read EEG recordings. Except the [BIDS folder structure](https://github.com/methlabUZH/automagic/wiki/BIDS-integration) that is also integrated, the default folder structure of **Automagic** is as follows: 
+
+The root data folder (ie. `path/to/Study`) contains only **folders** each of which corresponding to a _Subject_ (ie. `path/to/Study/Subject01`). Each _Subject_ then contains the recording EEG files (ie. `path/to/Study/Subject01/Sub-01-task-rest-EEG-01.set`). Note that the root folder `path/to/Study` should not contain any other file or folder except the _Subject_s. However, the subject folder itself `path/to/Study/Subject01` can contain multiple other files such as images, etc. The way **Automagic** recognises the recording files out of the other files is using the file extension provided at the project creation (see [next section](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project)). You are free to name all files and folders to anything you would like. 
+
+
+Image below illustrates this structure:
 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/image3-17.png" width="400">
+
+* Tip: Instead of a file extension such as `.set`, you can provide **Automagic** a _mask_ such as `EEG-01.set` where in our example will tell **Automagic** to consider only the first runs of each subjects. This feature can be helpful in some scenarios where you have many recordings with the same extension but you need to choose only a subset of them. Please note that this _mask_ only works for the end of the file name where the extension is provided. 
 
 The preprocessed data is stored in the results folder and contains for each EEG file one preprocessed EEG file (i.e. `gip_Sub-01-task-rest-EEG-01.mat`), reduced EEG file (`reduced_Sub-01-task-rest-EEG-01.mat`),  methods logfile(`Sub-01-task-rest-EEG-01_log.txt`), visual output (`Sub-01-task-rest-EEG-01.jpg`), one visual output of the original file (1Hz filtered, `Sub-01-task-rest-EEG-01_orig.jpg`), and one file with the data after all preprocessing steps (if the option *save a .mat file is activated*):
 
