@@ -76,7 +76,7 @@ It is important for **Automagic** to provide a correct channel location where fo
 1. The EEG structure that is loaded has already a `.chanlocs` field with all the location information in it. In this case there is no need of providing a path to the channel location file or even its file type/extension and those fields can be left empty.
 1. Otherwise you could simply provide **Automagic** with the full path to the channel location (e.g. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (e.g. `.sfp`, `.xyz`). To load the channel location from this file **Automagic** uses the function `pop_chanedit`. This implies that all files and formats supported by `pop_chanedit` are also supported here.
 
-* **Important note**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations.
+* **Important note:**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations, therefore this does not solve the problem.
 
 ### Reference channel
 Although reference channel is used nowhere in the preprocessing part, **Automagic** still needs to know where the reference channel is. If the reference channel is already in your `EEG.data` structure, you need to simply choose the option `Has already a reference channel` and provide the index of that channel in your dataset. 
