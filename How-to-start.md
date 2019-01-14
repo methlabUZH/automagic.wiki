@@ -19,7 +19,7 @@ By clicking on question marks anywhere in the GUI, you will be directed to diffe
 ## **Automagic** directory hierarchy
 Data folder must follow a restrict structure so that **Automagic** can read EEG recordings. Except the [BIDS folder structure](https://github.com/methlabUZH/automagic/wiki/BIDS-integration) that is also integrated, the default folder structure of **Automagic** is as follows: 
 
-The root data folder (e.g. `path/to/Study`) contains only **folders** each of which corresponding to a _Subject_ (e.g. `path/to/Study/Subject01`). Each _Subject_ then contains the recording EEG files (e.g. `path/to/Study/Subject01/Sub-01-task-rest-EEG-01.set`). Note that the root folder `path/to/Study` should not contain any other file or folder except the *Subject*s. However, the subject folder itself `path/to/Study/Subject01` can contain multiple other files such as images, etc. The way **Automagic** recognises the recording files out of the other files is using the file extension provided at the project creation (see [next section](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project)). You are free to name all files and folders to anything you would like. 
+The root data folder (e.g. `path/to/Study`) contains only **folders** each of which corresponding to a _Subject_ (e.g. `path/to/Study/Subject01`). Each _Subject_ then contains the recording EEG files (e.g. `path/to/Study/Subject01/Sub-01-task-rest-EEG-01.set`). Note that the root folder `path/to/Study` should not contain any other file or folder except the *Subject*s (and the automatically generated [state file](https://github.com/methlabUZH/automagic/wiki/State-files)). However, the subject folder itself `path/to/Study/Subject01` can contain multiple other files such as images, etc. The way **Automagic** recognises the recording files out of the other files is using the file extension provided at the project creation (see [next section](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project)). You are free to name all files and folders to anything you would like. 
 
 
 Image below illustrates this structure:
@@ -33,7 +33,7 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/resultsFolderStructure.png" width="400">
 
 ## How to create a new project
-Below are the steps to take in order to create a new project. Some steps are then explained in more details in the following subsections. 
+Below are the steps to take in order to create a new project. Some steps are then explained in more detail in the following subsections. 
 
 1. Start **Automagic** (as explained above)
 1. Navigate to the drop-down list *Select Project*
@@ -41,7 +41,7 @@ Below are the steps to take in order to create a new project. Some steps are the
 1. Name your project 
 1. Provide the file extension (case-sensitive) that corresponds to your data file format (e.g. `.set`, `.mat`, `.raw`, `.RAW`, `.edf` ...). 
 1. Choose the Data folder (where the raw data is located). This folder must have the structure as explained in the [previous section](https://github.com/methlabUZH/automagic/wiki/How-to-start#automagic-directory-hierarchy). In addition to this, the [BIDS folder structure](https://github.com/methlabUZH/automagic/wiki/BIDS-integration) is also admissible.
-1. Optional. **Automagic** suggests a new path to save the result files based on the selected *Data Folder*. You can however change this to any other path by choosing the _Results folder_.
+1. **Automagic** suggests a new path to save the result files based on the selected *Data Folder*. You can however change this to any other path by choosing the _Results folder_.
 1. By typing the channel indices (not the labels!) into the field *Exclude channels* you can exclude channels from further processing 
 1. Set the channel location file:
     * Unless your data contains an EEGLAB EEG structure with channel locations (`EEG.chanlocs`) included, you need to provide a file supported by EEGLAB `pop_chanedit` function, in which channel locations are specified. In the case of an EGI file (128(+1) and 256(+1) channels) where you select to use the Langer lab preset values, you do not need to provide this information.
@@ -69,18 +69,18 @@ Currently **Automagic** uses five different functions to read files with differe
 If you believe any important file type is missing please let us know.
 
 ### Exclude channels
-Sometimes you may want to carry out the preprocessing on only a subset of the EEG channels and not all of them. In **Automagic** you can always write down the indices of these EEG channels in the _Exclude channels_ section.
+Sometimes you may want to carry out the preprocessing on only a subset of the EEG channels and not all of them. In **Automagic** you can always write down the indices of these EEG channels in the _Exclude channels_ section. Before preprocessing steps start, these channels are removed from the EEG structure using `pop_select`.
 
 ### Channel location
 It is important for **Automagic** to provide a correct channel location where for each channel in the `EEG.data` data structure a corresponding location in `EEG.chanlocs` exists. A channel location can be provided in either of the two following ways:
 1. The EEG structure that is loaded has already a `.chanlocs` field with all the location information in it. In this case there is no need of providing a path to the channel location file or even its file type/extension and those fields can be left empty.
-1. Otherwise you could simply provide **Automagic** with the full path to the channel location (e.g. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (e.g. `.sfp`, `.xyz`). To load the channel location from this file **Automagic** uses the function `pop_chanedit`. This implies that all files and formats supported by `pop_chanedit` are also supported here.
+1. Otherwise you could simply provide **Automagic** with the full path to the channel location (e.g. `path/to/GSN-HydroCel-129.sfp`) and its corresponding file type (e.g. `.sfp`). To load the channel location from this file **Automagic** uses the function `pop_chanedit`. This implies that all files and formats supported by `pop_chanedit` are also supported here.
 
 * **Important note:**  If `EEG.data` has more additional channels than `EEG.chanlocs` such as event channels, you should **NOT** try to exclude those channels using _Exclude channels_ field to "hack around". **Automagic** exclude those channels only **after** having loaded the channel locations, therefore this does not solve the problem.
 
 ### Reference channel
 Although reference channel is used nowhere in the preprocessing part, **Automagic** still needs to know where the reference channel is. If the reference channel is already in your `EEG.data` structure, you need to simply choose the option `Has already a reference channel` and provide the index of that channel in your dataset. 
-However if this is not the case, then you need to choose to add a new reference if your channel location file has already a location for the reference channel. As an example for the case of EGI the location of `Cz` channel is already in the `EEG.chanlocs` so if we have only 256 channels, we need to select the option `Add a new reference channel` where a new channel of zeros will be added to the `EEG.data`. Otherwise you can simply choose non-scalp reference channels where no reference channel in the `EEG.data` is assumed.
+However if this is not the case, then you need to choose to add a new reference if your channel location file has already a location for the reference channel. As an example for the case of EGI the location of `Cz` channel is already in the `EEG.chanlocs` so if we have only 256 channels, we need to select the option `Add a new reference channel` where a new channel of zeros will be added to the `EEG.data`. Otherwise you can simply choose non-scalp reference channels where no reference channel in the `EEG.data` is assumed if this corresponds to your data.
 
 ### Preset values of Langer lab
 The recorded data in our lab are in EGI format (Electrical geodesics). For this specific case we have some default preset values. By choosing this option you can simply ignore filling few of the above sections such as channel location, exclude channels and reference channel. The following values are then used in these cases:
