@@ -7,7 +7,11 @@
 
 ## System Requirements
 
-You need Matlab installed and activated on your system to use **Automagic**. **Automagic** was developed and tested with Matlab R2016b and newer releases on Windows, Linux and Mac computers.
+You need Matlab installed and activated on your system to use **Automagic**. **Automagic** was developed and tested with Matlab R2016b and newer releases on Windows, Linux and Mac computers. In order to run preprocessing steps you need two MATLAB toolboxes:
+* *Statistics and Machine Learning Toolbox*
+* *Signal Processing Toolbox*
+
+In addition to the above toolboxes, *Parallel Computing Toolbox* is recommended to speed up *PREP* preprocessing step.
 
 ## Installation
 
