@@ -98,8 +98,8 @@ The following channels are excluded from preprocessing:
 
 In case of EOG regression, the following channels are considered as EOG channels: `1 10 18 25 31 32 37 46 54 226 230 234 238 241 244 248 252`.
 ## Deleting a project 		
-Click on _Delete Project_ in the lower right corner of the study panel. A dialog box will appear. Take responsibility by clicking on *Delete*.
+If a project is selected, you can click on _Delete Project_ in the lower right corner of the study panel. A dialog box will appear to make sure you take responsibility by clicking on *Delete*!
  	
-**Note**: This will only delete the file named `project_state.mat` in the data folder and remove the project from the **Automagic** GUI. You data will remain in both directories data and results folder.
+**Note**: This will only delete the file named [`project_state.mat`](https://github.com/methlabUZH/automagic/wiki/State-files) in the data folder and remove the project from the **Automagic** GUI and its structure. Your data will however remain in both directories data and results folder.
 Please use Finder (Mac), Explorer (Windows) or your Linux equivalent to delete your results folder and/or data folder.
 
