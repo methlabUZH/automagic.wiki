@@ -32,8 +32,8 @@ In the Artifact removal section you can select EOG-regression and either MARA (W
 ### Interpolation
 The interpolation method can be selected here. Refer to the help of `eeg_interp()` for details about the options.
 ### Additional options
-These parameters do not affect the preprocessing steps.
 * The downsampling only affects the visual representation of your data. A higher downsampling rate will shorten loading times and reduce memory need. In general, a downsampling rate of 2 is a good choice. But this still depends on the size of the EEG.
+* By default detrending is always performed. You can choose to deselect this option.
 * By selecting the _Save a `.mat` after each steps_, **Automagic** will save a version of the EEG after each preprocessing step. This allows you to inspect the data and see the effect of each preprocessing step. All these files are saved in the same result folder under the name of `allSteps_'fileName'.mat`. Note that selecting this option will obviously take more disk space after the preprocessing.
 
 
