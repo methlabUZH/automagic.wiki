@@ -5,7 +5,7 @@ To run **Automagic**, start Matlab and change your working directory to the unzi
 ```
    * Please **avoid** adding **Automagic** manually to the Matlab path. Avoid any use of `addpath(genpath('automagic-master'))` or `addpath(genpath('eeglab'))` in order to avoid conflicts.
 
-While your working directory is `augomaic-master`, type 
+While your working directory is `automagic-master`, type 
 ```
 >> runAutomagic
 ``` 
