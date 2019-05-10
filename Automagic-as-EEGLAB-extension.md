@@ -15,7 +15,7 @@ From there you can either select _Open Automagic..._ which simply starts *Automa
 
 ## Import Automagic Results to EEGLAB
 
-Once you click on _Import Automagic Results..._ you will have a new window where you can choose the project from which you would like to import the result data. Note that similar to the standalone **Automagic** GUI, here you can also load a project by selecting its `project_state.mat`. 
+Once you click on _Import Automagic Results..._ you will have a new window where you can choose the project from which you would like to import the result data. Note that similar to the standalone **Automagic** GUI, here you can also load a project by selecting its `project_state.mat`. In addition, you have to specify the location of the data folder (location of the raw data of the project).
 
 Then the list box below shows the complete list of the preprocessed files of the corresponding project, where you can select all the files that you would like to import to EEGLAB. You can simply select all by CTRL+A (cmd+A). 
 
