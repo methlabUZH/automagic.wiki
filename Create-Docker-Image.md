@@ -1,6 +1,6 @@
 Here we describe an example how to containerize your matlab script as a Docker image. It's an adapted version of Hugo j. Kuif (UMC Utrecht). The source code can also be found on github: [hjkuijf/wmhchallenge](https://github.com/hjkuijf/wmhchallenge).
 
-The following matlab script runs 100x preprocessing with only PREP. This script is also available on OSF [https://osf.io/5e74x/](https://osf.io/5e74x/)
+The following matlab script runs 100x preprocessing with only PREP. This script is also available on OSF [https://osf.io/5e74x/](https://osf.io/5e74x/).
 
     filepath = '/path/to/RAWformat/A77/';
     fileName = 'A77_WI1_EEG.RAW';
@@ -59,7 +59,7 @@ Since we cannot run the matlab GUI inside a Docker, we need to [create a standal
 
 
 * Select “_Runtime downloaded from web_”, since we will pre-install the runtime in the Docker container. Hence it does not need to be included.
-* Be sure to include all “_Files required for your application_”.
+* Be sure to include all “_Files required for your Automagic Preprocessing Pipeline_”. This includes the preprocessing script and the the automagic folder.
 
 After compilation, you only need the output in the for_redistribution_files_only directory.
 
@@ -74,11 +74,11 @@ The [Dockerfile](https://github.com/hjkuijf/wmhchallenge/blob/master/Dockerfile.
      && yum install wget unzip libXext libXt-devel libXmu -y \
      && mkdir /mcr-install \
      && cd /mcr-install \
-     && wget -nv http://www.mathworks.com/supportfiles/downloads/R2016a/deployment_files/R2016a/installers/glnxa64            /MCR_R2016a_glnxa64_installer.zip \
+     && wget -nv http://www.mathworks.com/supportfiles/downloads/R2016a/deployment_files/R2016a/installers/glnxa64/MCR_R2016a_glnxa64_installer.zip \
      && unzip MCR_R2016a_glnxa64_installer.zip \
      && ./install -mode silent -agreeToLicense yes \
      && rm -Rf /mcr-install
-    ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/MATLAB/MATLAB_Runtime/v901/runtime/glnxa64:/usr/local/MATLAB    /MATLAB_Runtime/v901/bin/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/os/glnxa64:/usr/local/MATLAB/MATLAB_Runtime    /v901/sys/java/jre/glnxa64/jre/lib/amd64/native_threads:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib    /amd64/server:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib/amd64
+    ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/MATLAB/MATLAB_Runtime/v901/runtime/glnxa64:/usr/local/MATLAB    /MATLAB_Runtime/v901/bin/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/os/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib/amd64/native_threads:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib/amd64/server:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib/amd64
     ENV XAPPLRESDIR=/usr/local/MATLAB/MATLAB_Runtime/v901/X11/app-defaults
     ENV MCR_CACHE_VERBOSE=true
     ENV MCR_CACHE_ROOT=/tmp
