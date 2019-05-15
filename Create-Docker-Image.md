@@ -84,7 +84,7 @@ The [Dockerfile](https://github.com/hjkuijf/wmhchallenge/blob/master/Dockerfile.
     ENV MCR_CACHE_ROOT=/tmp
     
     ADD matlab/example/_for_docker_image_files_only_ /docker_example
-    RUN ["chmod", "+x", "/wmhseg_example/example"]
+    RUN ["chmod", "+x", "/docker_example/example"]
 
 The middle block of code downloads and installs the matlab runtime and correctly updates the environment variables. Please note: combine all RUN-commands into a single statement and be sure to include the clean-up (rm)! The final ADD command copies our compiled code into the container at the location /docker_example. Finally we chmod the executable, so we can run it.
 
