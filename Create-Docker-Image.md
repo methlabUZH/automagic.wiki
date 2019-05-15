@@ -61,7 +61,7 @@ Since we cannot run the matlab GUI inside a Docker, we need to [create a standal
 * Select “_Runtime downloaded from web_”, since we will pre-install the runtime in the Docker container. Hence it does not need to be included.
 * Be sure to include all “_Files required for your Automagic Preprocessing Pipeline_”. This includes the preprocessing script and the the automagic folder.
 
-After compilation, you only need the output in the for_redistribution_files_only directory.
+After compilation, you only need the output in the _for_docker_image_files_only_ directory.
 
 **Note:** for this example, we used MATLAB R2017b running on OSX 10.11.6 64bit.
 
@@ -83,18 +83,18 @@ The [Dockerfile](https://github.com/hjkuijf/wmhchallenge/blob/master/Dockerfile.
     ENV MCR_CACHE_VERBOSE=true
     ENV MCR_CACHE_ROOT=/tmp
     
-    ADD matlab/example/for_redistribution_files_only /wmhseg_example
+    ADD matlab/example/_for_docker_image_files_only_ /docker_example
     RUN ["chmod", "+x", "/wmhseg_example/example"]
 
-The middle block of code downloads and installs the matlab runtime and correctly updates the environment variables. Please note: combine all RUN-commands into a single statement and be sure to include the clean-up (rm)! The final ADD command copies our compiled code into the container at the location /wmhseg_example. Finally we chmod the executable, so we can run it.
+The middle block of code downloads and installs the matlab runtime and correctly updates the environment variables. Please note: combine all RUN-commands into a single statement and be sure to include the clean-up (rm)! The final ADD command copies our compiled code into the container at the location /docker_example. Finally we chmod the executable, so we can run it.
 
 With the following command, we build a Docker container from our Dockerfile and the compiled matlab code:
 
-    docker build -f Dockerfile -t [NAME] .
+    docker build -f Dockerfile -t docker/[Docker-NAME] .
 
 Once your container is ready, you can run it with the following command:
 
-    docker run -dit -v [TEST-ORIG]:/input/orig:ro -v [TEST-PRE]:/input/pre:ro -v /output wmhchallenge/[TEAM-NAME]
+    docker run -dit -v [TEST-ORIG]:/input/orig:ro -v [TEST-PRE]:/input/pre:ro -v /output docker/[Docker-NAME]
 
 The -v options map the input folder into the container at /input, read-only. The last -v creates an output directory.
 
@@ -104,7 +104,7 @@ This command outputs the Container ID, which you can also look up with:
 
 Next, we will execute the example matlab script:
 
-    docker exec [CONTAINER-ID] /wmhseg_example/example
+    docker exec [CONTAINER-ID] /docker_example/example
 
 Since this script is quite small, it doesn’t take long to finish. Next we copy the output from the container to our local machine:
 
