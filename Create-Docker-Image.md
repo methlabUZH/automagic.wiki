@@ -49,7 +49,7 @@ The following matlab script runs 100x preprocessing with only PREP. This script 
         display('They are not the same. Please check why!');
     else
         display('Should not happen');
-    [matlab runtime](https://ch.mathworks.com/de/products/compiler/matlab-runtime.html)end
+    end
 
 
 
@@ -65,9 +65,26 @@ After compilation, you only need the output in the for_redistribution_files_only
 
 **Note:** for this example, we used MATLAB R2017b running on OSX 10.11.6 64bit.
 
-The [Dockerfile](https://github.com/hjkuijf/wmhchallenge/blob/master/Dockerfile.matlab) should use the correct CentOS version, install the matlab runtime, and add the compiled script. Hence the Dockerfile looks like:
+The [Dockerfile](https://github.com/hjkuijf/wmhchallenge/blob/master/Dockerfile.matlab) should use the correct CentOS version, install the [matlab runtime](https://ch.mathworks.com/de/products/compiler/matlab-runtime.html), and add the compiled script. Hence the Dockerfile looks like:
 
-    Code bla bla bla
+    FROM centos:latest
+    MAINTAINER hjkuijf
+    
+    RUN yum update -y \
+     && yum install wget unzip libXext libXt-devel libXmu -y \
+     && mkdir /mcr-install \
+     && cd /mcr-install \
+     && wget -nv http://www.mathworks.com/supportfiles/downloads/R2016a/deployment_files/R2016a/installers/glnxa64            /MCR_R2016a_glnxa64_installer.zip \
+     && unzip MCR_R2016a_glnxa64_installer.zip \
+     && ./install -mode silent -agreeToLicense yes \
+     && rm -Rf /mcr-install
+    ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/MATLAB/MATLAB_Runtime/v901/runtime/glnxa64:/usr/local/MATLAB    /MATLAB_Runtime/v901/bin/glnxa64:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/os/glnxa64:/usr/local/MATLAB/MATLAB_Runtime    /v901/sys/java/jre/glnxa64/jre/lib/amd64/native_threads:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib    /amd64/server:/usr/local/MATLAB/MATLAB_Runtime/v901/sys/java/jre/glnxa64/jre/lib/amd64
+    ENV XAPPLRESDIR=/usr/local/MATLAB/MATLAB_Runtime/v901/X11/app-defaults
+    ENV MCR_CACHE_VERBOSE=true
+    ENV MCR_CACHE_ROOT=/tmp
+    
+    ADD matlab/example/for_redistribution_files_only /wmhseg_example
+    RUN ["chmod", "+x", "/wmhseg_example/example"]
 
 The middle block of code downloads and installs the matlab runtime and correctly updates the environment variables. Please note: combine all RUN-commands into a single statement and be sure to include the clean-up (rm)! The final ADD command copies our compiled code into the container at the location /wmhseg_example. Finally we chmod the executable, so we can run it.
 
@@ -96,3 +113,5 @@ Since this script is quite small, it doesn’t take long to finish. Next we copy
 Finally, we shut down the running container. This also removes the created /output folder and any other changes made to the container.
 
     docker rm -v [CONTAINER-ID]
+
+This instructions is an adapted version of It's an [adapted version](https://wmh.isi.uu.nl/methods/example-matlab/) of Hugo j. Kuif (UMC Utrecht) 
