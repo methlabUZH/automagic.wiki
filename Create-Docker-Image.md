@@ -1,4 +1,4 @@
-Here we describe an example how to containerize your matlab script as a Docker image. It's an adapted version of Hugo j. Kuif (UMC Utrecht). The source code can also be found on github: [hjkuijf/wmhchallenge](https://github.com/hjkuijf/wmhchallenge).
+Here we describe an example how to containerize your matlab script as a Docker image. 
 
 The following matlab script runs 100x preprocessing with only PREP. This script is also available on OSF [https://osf.io/5e74x/](https://osf.io/5e74x/).
 
@@ -114,4 +114,4 @@ Finally, we shut down the running container. This also removes the created /outp
 
     docker rm -v [CONTAINER-ID]
 
-This instructions is an adapted version of It's an [adapted version](https://wmh.isi.uu.nl/methods/example-matlab/) of Hugo j. Kuif (UMC Utrecht) 
+This instruction is an [adapted version](https://wmh.isi.uu.nl/methods/example-matlab/) of Hugo j. Kuif (UMC Utrecht). The source code can also be found on github: [hjkuijf/wmhchallenge](https://github.com/hjkuijf/wmhchallenge).
