@@ -125,11 +125,11 @@ project.interpolateSelected();
 ```
 
 ## Use an already created project in the command line
-If you have already created a project, using either the GUI or command line, you can still open the project in the command line and manipulate it. Each created project has a corresponding file in the results folder called [`project_state.m`](https://github.com/methlabUZH/automagic/wiki/State-files). This file has all the relevant information of a project. To load this file, **Automagic** needs to be in your path. Then you simply load the file with `load('project_state.m')`. This file loads a class called Project which is named `self`. You can manipulate this `self` variable exactly as previously explained:
+If you have already created a project, using either the GUI or command line, you can still open the project in the command line and manipulate it. Each created project has a corresponding file in the results folder called [`project_state.mat`](https://github.com/methlabUZH/automagic/wiki/State-files). This file has all the relevant information of a project. To load this file, **Automagic** needs to be in your path. Then you simply load the file with `load('project_state.mat')`. This file loads a class called Project which is named `self`. You can manipulate this `self` variable exactly as previously explained:
 ```Matlab
 addAutomagicPaths();
 
-load('path/to/project/project_state.m');
+load('path/to/project/project_state.mat');
 self.preprocessAll();
 self.interpolateSelected();
 ```
