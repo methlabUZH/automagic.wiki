@@ -118,8 +118,9 @@ dataFolder = '/path/to/RAWformat/';
 resultsFolder = '/path/to/RAWformat_results_commandline/';
 ext = '.RAW';
 VisualisationParams = struct();
+samplingrate = sampling rate of the data
 
-project = Project(name, dataFolder, resultsFolder, ext, Params, VisualisationParams);
+project = Project(name, dataFolder, resultsFolder, ext, Params, VisualisationParams, samplingrate);
 project.preprocessAll();
 project.interpolateSelected();
 ```
