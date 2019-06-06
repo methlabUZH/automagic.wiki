@@ -103,12 +103,12 @@ The steps below are used by default:
 * **EOG regression**
 
 ## Import/Use parameters from another project
-If you have a similar project and would like to start a preprocessing with exactly the same parameters, you need to first load the `project_state.m` of your previous project from which you would like to import the parameters. Each created project has a corresponding file in the results folder called [`project_state.m`](https://github.com/methlabUZH/automagic/wiki/State-files). This file has all the relevant information of a project. After loading this file into Matlab, you can use its field `.params` for your new project:
+If you have a similar project and would like to start a preprocessing with exactly the same parameters, you need to first load the `project_state.mat` of your previous project from which you would like to import the parameters. Each created project has a corresponding file in the results folder called [`project_state.m`](https://github.com/methlabUZH/automagic/wiki/State-files). This file has all the relevant information of a project. After loading this file into Matlab, you can use its field `.params` for your new project:
 ```Matlab
 addAutomagicPaths();
 
-load('path/to/project/project_state.m'); % This loads object self of class 
-                                         % Project.m into the working space
+load('path/to/project/project_state.mat'); % This loads object self of class 
+                                         % Project.mat into the working space
 Params = self.params;
 
 % Nexts steps are as explained in the previous steps where you create the 
