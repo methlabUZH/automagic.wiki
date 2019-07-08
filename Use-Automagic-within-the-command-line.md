@@ -11,7 +11,7 @@ ext = '.RAW';
 Params = struct();
 VisualisationParams = struct();
 
-project = Project(name, dataFolder, resultsFolder, ext, Params, VisualisationParams);
+project = Project(name, dataFolder, resultsFolder, ext, Params, VisualisationParams, samplingrate);
 project.preprocessAll();
 project.interpolateSelected();
 ```
