@@ -28,3 +28,23 @@ The quality classification GUI allows to categorize data into **Good**, **Ok** a
 
 Using a selection of the quality measures (OHA, THV, CHV,  RBC) and specified thresholds, the datasets of a study can be classified into three categories **Good**, **Ok**, **Bad**, by applying cutoffs for each criterion (as shown in the Figure above). All the values for thresholds and category cutoffs can be modified and therefore the user can compile samples in accordance to own purposes. The thresholds can be changed in the respective dropdown menu on the right side. This influences the sensitivity of a quality measure. The cutoff for a category (**Good**, **Ok**, **Bad**) can be modified using the respective sliders. To make the effect of the modifications visible, the resulting ratings for the currently displayed dataset (in the quality assessment GUI) is adapted. In addition, the frequencies of each categories is plotted in the barplot, so a categorization can be also based on 
 the resulting sample sizes. To restrict from compiling categories and running analyses until effects become true (i.e. P-hacking), a selected categorical assignment can be committed by pressing _Commit rating_, which appends the letters **g** for **Good**, **o** for **Ok**, and **b** for **Bad** to the file name of the preprocessed EEG dataset in the results folder. There is a _Reset rating_ button but as a sincere researcher you should not press it. Practically, this initial commit can be overwritten (a popup indicates “that this is not a good research practice”) and a new threshold can be applied and committed, which adds another prefix. Therefore, repeated commits are easily identifiable with double (or triple, quadruple) prefixes.
+
+## Combination of File Prefixes
+
+np - preprocessed file not rated (no channels to interpolate / interpolated)  
+gp - preprocessed file rated as Good (no channels to interpolate / interpolated)  
+op - preprocessed file rated as OK (no channels to interpolate / interpolated)  
+bp - preprocessed file rated as Bad (no channels to interpolate / interpolated)  
+ip - preprocessed file some electrodes to interpolate or have been interpolated  
+gip - preprocessed file rated as Good and interpolated at least once  
+oip - preprocessed file rated as OK and interpolated at least once  
+bip - preprocessed file rated as Bad and interpolated at least once  
+ip - preprocessed file rated as Interpolated and interpolated at least once  
+
+*Examples for Multiple Commits:*  
+
+ggiip - committed twice, the rating remained  
+goiip - committed twice, the rating changed from ok to good  
+.  
+.  
+.   
