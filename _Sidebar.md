@@ -12,5 +12,6 @@
 * [Use Automagic within the command line](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line)
 * [Standalone preprocessing code](https://github.com/methlabUZH/automagic/wiki/Standalone-preprocessing-code)
 * [Create Docker Image](https://github.com/methlabUZH/automagic/wiki/Create-Docker-Image)
+* [Common Issues](https://github.com/methlabUZH/automagic/wiki/Common-Issues)
 * [References](https://github.com/methlabUZH/automagic/wiki/References)
 
