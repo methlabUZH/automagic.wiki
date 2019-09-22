@@ -1,9 +1,9 @@
 Every time you open or create a new project in *Automagic*, it looks by default in both selected data folder and results folder for new updates. If there is any new subject folders, or raw data in some subject folders, it adds them to the list of existing data for further preprocessing. If this new data has corresponding preprocessed data already (e.g. it comes from a previous project), it also adds the preprocessed data, provided that they have been preprocessed with exactly the same parameters as the current project. This feature is particularly useful for few use-cases such as:
 
-* Merging existing projects where you create a new project, in which data (both raw and/or preprocessed) are the aggregated data of the merged projects.
-* Adding new raw data (new subjects) to an existing project. Or possibly adding both raw data and their corresponding preprocessed results from a previous project, provided the configuration parameters used for preprocessing are identical in both projects.
-* Removing data from an existing project.
-* Reloading a previous project where the `project_state.mat` is for some reason lost, and the project can not be loaded to *Automagic* anymore. 
+* [Merging existing projects](https://github.com/methlabUZH/automagic/wiki/More-features#merging-projects) where you create a new project, in which data (both raw and/or preprocessed) are the aggregated data of the merged projects.
+* [Adding new raw data](https://github.com/methlabUZH/automagic/wiki/More-features#adding-project-data) (new subjects) to an existing project. Or possibly adding both raw data and their corresponding preprocessed results from a previous project, provided the configuration parameters used for preprocessing are identical in both projects.
+* [Removing data from an existing project](https://github.com/methlabUZH/automagic/wiki/More-features#removing-project-data).
+* [Reloading a previous project](https://github.com/methlabUZH/automagic/wiki/More-features#reloading-a-previous-project) where the `project_state.mat` is for some reason lost, and the project can not be loaded to *Automagic* anymore. 
 
 ## Merging projects
 To merge any number of existing projects without losing the individual projects, you can follow these steps:
