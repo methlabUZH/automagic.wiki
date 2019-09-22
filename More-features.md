@@ -13,7 +13,7 @@ To merge any number of existing projects without losing the individual projects,
 **Note**: Each of your existing data folders contains a file named `project_state.mat`. Do not copy these files to your new data folder.
 1. In **Automagic**: Create a new project using the newly created data and data folders.
 
-**Note**: It is obvious that you can also merge a specific project into another existing project, by simply copying the content of the first project into the data and results folder of the second project, the same that is explained above. Again, it is important that both projects have the same preprocessing parameters if you merge the results data.
+**Note**: It is obvious that you can also merge a specific project into another existing project, by simply copying the content of the first project into the data and results folder of the second project, in the same way that is explained above. Again, it is important that both projects have the same preprocessing parameters if you merge the results data.
 
 **Note**: If you are merging projects *with* their preprocessed data, then it's important that all the merged projects, *and* the new project that you just create, have the same preprocessing parameters in the configuration window. This requirement is obviously not important if you merge only the raw data (which is the equivalent of simply creating a new project with more raw data)
 
