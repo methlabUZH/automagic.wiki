@@ -32,9 +32,11 @@ The preprocessed data is stored in the results folder and contains for each EEG 
 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/resultsFolderStructure.png" width="400">
 
-The EOG plot in the visual output image is z-normalised, i.e. The data from each EOG channel are centralised around a mean of 0 and 1 standard deviation. 
+Below is an example of the visual output file (`Sub-01-task-rest-EEG-01.jpg`):
 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/visual_output.png" width="400">
+
+The EOG plot in the visual output image is z-normalised, i.e. The data from each EOG channel are centralised around a mean of 0 and 1 standard deviation. 
 
 ## How to create a new project
 Below are the steps to take in order to create a new project. Some steps are then explained in more detail in the following subsections. 
