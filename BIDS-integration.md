@@ -27,3 +27,6 @@ Once you are totally done with preprocessing and quality assessment, if you have
 The results then will be stored in `derivatives/automagic-pipeline`. For each subject there will be a corresponding log file and json file. The log file is a text file describing the preprocessing steps carried out on the EEG file. The json file contains the same information but more machine readable and complied to BIDS specification. Additionally, in `derivatives/code` you can find the code which will reproduce the exact preprocessing with the same parameters. This code however will not reproduce changes made in the quality assessment step.
 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/BIDSderivatives.png?raw=true" width="400">
+
+## Importing the BIDS folder into Brainstorm
+
