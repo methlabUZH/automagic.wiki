@@ -31,3 +31,4 @@ The results then will be stored in `derivatives/automagic-pipeline`. For each su
 ## Importing the BIDS folder into Brainstorm
 If you choose to continue processing your work in Brainstorm, you will only need the BIDS folder exported from Automagic. 
 Firstly, create a Brainstorm protocol with default properties. On the Protocol tree, right-click on the Protocol name and select Import BIDS dataset from the drop-down list. 
+In the window that appears, select the 'Folder to import' browse icon and specify the exported Automagic BIDS folder you want to analyse; if you wish to continue processing the results from Automagic, choose the derivatives\automagic-pipeline folder to be imported into Brainstorm. 
