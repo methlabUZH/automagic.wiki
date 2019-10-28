@@ -29,4 +29,5 @@ The results then will be stored in `derivatives/automagic-pipeline`. For each su
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/BIDSderivatives.png?raw=true" width="400">
 
 ## Importing the BIDS folder into Brainstorm
-
+If you choose to continue processing your work in Brainstorm, you will only need the BIDS folder exported from Automagic. 
+Firstly, 
