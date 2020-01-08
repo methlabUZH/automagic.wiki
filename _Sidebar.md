@@ -4,7 +4,7 @@
 * [Quality Assessment and Rating](https://github.com/methlabUZH/automagic/wiki/Quality-Assessment-and-Rating)
 * [State files](https://github.com/methlabUZH/automagic/wiki/State-files)
 * [BIDS integration](https://github.com/methlabUZH/automagic/wiki/BIDS-integration)
-* [Email notifications feature](https://github.com/methlabUZH/automagic/wiki/E-mail-notifications-feature)
+* [Email notifications feature](https://github.com/methlabUZH/automagic/wiki/Email-notifications-feature)
 * [More features](https://github.com/methlabUZH/automagic/wiki/More-features)
     * [Adding or Removing project data](https://github.com/methlabUZH/automagic/wiki/Adding-(Removing)-Data-to-(from)-an-Existing-Project)
     * [Load an existing project](https://github.com/methlabUZH/automagic/wiki/Loading-an-Existing-Project)
