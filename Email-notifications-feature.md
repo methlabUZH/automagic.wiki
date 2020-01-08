@@ -1,3 +1,7 @@
+
+
+# **Only available in the development version**
+
 ## What is this feature for?
 This feature allows you to send an email notification to a provided email address when a processing step has been completed. 
 Including an email address permits Automagic to alert you when a task (e.g. preprocessing) has finished, and it is also optional to include an attached log file providing details about any errors which may have happened. 
