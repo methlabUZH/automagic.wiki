@@ -93,6 +93,7 @@ This feature is useful if you want to only preprocess files which have file-size
 * Maximum File Size - Specify the maximum file size (in Mbytes) you wish to exclude.
 * Median Absolute Deviation - Specify the number of standard deviations from the median file size you want to retain (excluding all others).
 * Interquantile Range - Specify the which quantile from the median file size you want. File sizes within that quantile (surrounding the median) will be retained and all others are excluded. 
+
 After selecting your filter criteria you can click 'Calculate' to know what percentage of your files will be excluded if you confirm these criteria. Click 'OK' to confirm your preferences. 
 
 ### Preset values of Langer lab
