@@ -11,6 +11,16 @@ Click on *Configurations* (don’t worry, everything selected is save) to open t
 * PREP by default uses a similar operation as notch filter. When you do select PREP, then it is a good idea to avoid selecting an additional notch filter in the filtering section (at the right hand side of the GUI). But still, please do not forget to choose the line power frequency in the filtering section (Just deselect the _Notch Filter_). Alternatively, you can select 'PREP discard notch' to avoid using PREP's in-built notch filter and retain your own preferred additional notch parameters.  
 * As with ICA MARA, we tried to give the option of having a *temporarily* high pass filter before clean_rawdata(). The user may want to have high pass filters before these steps which are different from the high pass filter which will be applied on the end result (which can be selected in the filtering section at the right hand side of the GUI). By selecting the option _High pass_ in the clean_rawdata() section, you can have a temporarily high pass filter before the clean_rawdata() operations **except** when either of _Run ASR with burst criterion_ or _Window criterion_ are selected. In both of these cases the clean_rawdata() returns a _cleaned_ EEG data which could be even shorter than the original EEG. Because of this we can not undo the filtering on the returned data or ignore this returned EEG, otherwise there would be no use of selecting these criteria which are for cleaning the data rater than a mere channel detection. However when these two criteria are not selected, we can ignore the returned EEG data which is only filtered, and only take the detected bad channels. So be aware that while selecting these two criteria alongside the _High pass_ option, you may want to be careful with the high pass filtering in the filtering section.
 
+**Residual Bad Channel Detection**
+* High Variance Criterion (HVC): 
+  This will identify channels which have high-variance activity. You can specify the standard deviation which is the upper 
+  limit for identifying bad channels. 
+  * Cut-off: Deletes timepoints with amplitudes greater than this cut-off value. 
+  * Rejection Ratio: This removes channels with too many values above the cut-off value. The value indicates the ratio of 
+    bad timepoints per channel allowed; channels with ratios above this value are rejected.
+* Minimum Variance Criterion (MVC): This will identify channels which have low-variance activity. You can specify the 
+  standard deviation which is the lower limit for identifying bad channels. 
+
 ### Filtering
 Filtering is applied after the _Bad channel detection_ and before _Artefact removal_.
 
