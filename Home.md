@@ -1,4 +1,4 @@
-# User Manual - Automagic 2.1
+# User Manual - Automagic 2.4.3.
 
 ## Introduction
 		 	 
