@@ -91,14 +91,15 @@ The example above specifies only the parameters given to filtering and clean_raw
 
 Example for setting up the EEG system structure:
 
-`'EEGSystem',       struct('name', 'Others',...`
-                                               `'sys10_20', 1, ...`
-                                               `'locFile', 'neuroscan64_chanloc.ced', ...`
-                                               `'refChan', struct([]), ...`
-                                               `'fileLocType', 'ced',...`
-                                               `'eogChans', [], ...`
-                                               `'powerLineFreq', []), ...`
-
+```Matlab
+'EEGSystem',       struct('name', 'Others',...
+                                               'sys10_20', 1, ...
+                                               'locFile', 'neuroscan64_chanloc.ced', ...
+                                               'refChan', struct([]), ...
+                                               'fileLocType', 'ced',...
+                                               'eogChans', [], ...
+                                               'powerLineFreq', []), ...
+```
 Following convention are used for parameter structures:
 * If a structure is not given at all, then the default values defined in [`DefaultParameters.m`](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line#default-parameters) will be used.
 * If a parameter is defined as `my_param = strcut()`, then again the default values for that structure are used.
