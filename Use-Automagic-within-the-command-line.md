@@ -89,6 +89,16 @@ params = struct('FilterParams',         struct('notch', struct('freq',  50), ...
 
 The example above specifies only the parameters given to filtering and clean_rawdata(). Any other parameters that are omitted, for example MARA ICA or RPCA, will be replaced by default values defined in [`DefaultParameters.m`](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line#default-parameters).
 
+Example for setting up the EEG system structure:
+
+`'EEGSystem',       struct('name', 'Others',...`
+                                               `'sys10_20', 1, ...`
+                                               `'locFile', 'neuroscan64_chanloc.ced', ...`
+                                               `'refChan', struct([]), ...`
+                                               `'fileLocType', 'ced',...`
+                                               `'eogChans', [], ...`
+                                               `'powerLineFreq', []), ...`
+
 Following convention are used for parameter structures:
 * If a structure is not given at all, then the default values defined in [`DefaultParameters.m`](https://github.com/methlabUZH/automagic/wiki/Use-Automagic-within-the-command-line#default-parameters) will be used.
 * If a parameter is defined as `my_param = strcut()`, then again the default values for that structure are used.
@@ -113,7 +123,7 @@ Default parameters used for preprocessing are specified in [DefaultParameters.m]
 The steps below are used by default:
 * **PREP**
 * **MARA ICA**
-* **EOG regression**
+* **EOG regression** (do not forget to specify EOG channels in EEGSystem structure, e.g. `'eogChans', [1 8 14], ...`)
 
 ## Import/Use parameters from another project
 If you have a similar project and would like to start a preprocessing with exactly the same parameters, you need to first load the `project_state.mat` of your previous project from which you would like to import the parameters. Each created project has a corresponding file in the results folder called [`project_state.mat`](https://github.com/methlabUZH/automagic/wiki/State-files). This file has all the relevant information of a project. After loading this file into Matlab, you can use its field `.params` for your new project:
