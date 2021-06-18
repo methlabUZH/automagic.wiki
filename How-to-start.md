@@ -95,6 +95,12 @@ This feature is useful if you want to only preprocess files which have file-size
 
 After selecting your filter criteria you can click 'Calculate' to know what percentage of your files will be excluded if you confirm these criteria. Click 'OK' to confirm your preferences. 
 
+### Trim data
+This option allows to remove noisy beginning or/and ending of a dataset. You have to select the trigger before/after which the dataset will be cut off and the time from that trigger (in time points). Negative time indicates time before the trigger, positive time indicates time after the trigger.
+
+### Trim Outlier
+This option allows to reject datapoints that are above the specified threshold. Point spread width (in ms) determines the range for rejection.
+
 ### Preset values of Langer lab
 The recorded data in our lab are in EGI format (Electrical geodesics). For this specific case we have some default preset values. By choosing this option you can simply ignore filling few of the above sections such as channel location, exclude channels and reference channel. The following values are then used in these cases:
 
