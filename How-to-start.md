@@ -89,10 +89,9 @@ Although reference channel is used nowhere in the preprocessing part, **Automagi
 However if this is not the case, then you need to choose to add a new reference if your channel location file has already a location for the reference channel. As an example for the case of EGI the location of `Cz` channel is already in the `EEG.chanlocs` so if we have only 256 channels, we need to select the option `Add a new reference channel` where a new channel of zeros will be added to the `EEG.data`. Otherwise you can simply choose non-scalp reference channels where no reference channel in the `EEG.data` is assumed if this corresponds to your data.
 
 ### Filtering datasets by file-size
-This feature is useful if you want to only preprocess files which have file-sizes within a specific range (i.e. exclude excessively large/small files). Above the 'Run' button in the main GUI you will find the File Size Filter feature. This opens a separate window for specifying the criteria for file-size filtering. If no project is selected, this window will not open. The distribution of file sizes can be plotted using a box plot or using a histogram, but this feature is best applied to very large datasets. Three filter options are currently available:
-* Maximum File Size - Specify the maximum file size (in Mbytes) you wish to exclude.
-* Median Absolute Deviation - Specify the number of standard deviations from the median file size you want to retain (excluding all others).
-* Interquantile Range - Specify the which quantile from the median file size you want. File sizes within that quantile (surrounding the median) will be retained and all others are excluded. 
+This feature is useful if you want to only preprocess files which have file-sizes within a specific range (i.e. exclude excessively large/small files). Above the 'Run' button in the main GUI you will find the File Size Filter feature. This opens a separate window for specifying the criteria for file-size filtering. If no project is selected, this window will not open. The distribution of file sizes can be plotted using a box plot or using a histogram, but this feature is best applied to very large datasets. Two filter options are currently available:
+* Maximum File Size - Specify the maximum file size (in Mbytes) you wish to include.
+* Minimum File Size - Specify the minimum file size (in Mbytes) you wish to include.
 
 After selecting your filter criteria you can click 'Calculate' to know what percentage of your files will be excluded if you confirm these criteria. Click 'OK' to confirm your preferences. 
 
