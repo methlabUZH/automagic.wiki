@@ -17,7 +17,7 @@ If the reference channel is not provided in the `.tsv` file, Automagic will sear
 
 The image below demonstrates how the BIDS folder structure of the input data should look like. 
 
-<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/BIDSstructure.png?raw=true" width="400">
+<img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/BIDSstructure.png?raw=true" width="300">
 
 In this case, please DO NOT select the `Data in BIDS format?` checkbox in the Main GUI. However, make sure that the channel information is already provided in the data structure or provide the channel location file manually. For a list of available file formats please see `readlocs` documentation from EEGLAB. 
 
