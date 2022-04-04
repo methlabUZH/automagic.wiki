@@ -6,7 +6,7 @@
 
 The image below demonstrates how the BIDS folder structure of the input data should look like in this case. 
 
-<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/BIDSStructure_new.png" width="400">
+<img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/BIDSStructure_new.png" width="500">
 
 In this case, please select the `Data in BIDS format?` checkbox in the Main GUI. Automagic will internally use the EEGLAB's `pop_importbids` and merge the EEG data, channel and event information.
 
