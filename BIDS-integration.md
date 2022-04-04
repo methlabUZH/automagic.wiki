@@ -8,18 +8,18 @@ The image below demonstrates how the BIDS folder structure of the input data sho
 
 <img src="https://github.com/methlabUZH/automagic/blob/development/automagic_resources/wiki/BIDSStructure_new.png" width="400">
 
-In this case please select the `Data in BIDS format?` checkbox in the Main GUI. Automagic will internally use the EEGLAB's `pop_importbids` and merge the EEG data, channel and event information.
+In this case, please select the `Data in BIDS format?` checkbox in the Main GUI. Automagic will internally use the EEGLAB's `pop_importbids` and merge the EEG data, channel and event information.
 
-If the reference channel is not provided in the `.tsv` file, Automagic will search for a reference in `..._eeg.json` file. If the reference is `Cz`, Automagic will automatically add it and it's coordinates to `EEG.chanlocs` (`see systemDependentParse.m`). To make it work, make sure to select `Add a new reference channel` in the `Reference Channel` section (default). 
+If the reference channel is not provided in the `.tsv` file, Automagic will search for a reference in `..._eeg.json` file. If the reference is `Cz`, Automagic will automatically add it and it's coordinates to `EEG.chanlocs` (see `systemDependentParse.m`). To make it work, make sure to select `Add a new reference channel` in the `Reference Channel` section (default). 
 
 
-#### Case 2: Channel location file in EEGLAB format available or channel information already merged with the data structure. 
+#### Case 2: Channel location file in EEGLAB format or channel information already in the data structure. 
 
 The image below demonstrates how the BIDS folder structure of the input data should look like. 
 
 <img src="https://github.com/methlabUZH/automagic/blob/master/automagic_resources/wiki/BIDSstructure.png?raw=true" width="400">
 
-Please make sure that the channel information is already provided in the data structure or provide the channel location file manually. For a list of available file formats please see `readlocs` documentation from EEGLAB. 
+In this case, please DO NOT select the `Data in BIDS format?` checkbox in the Main GUI. However, make sure that the channel information is already provided in the data structure or provide the channel location file manually. For a list of available file formats please see `readlocs` documentation from EEGLAB. 
 
 
 Once your data is stored in this format, [run **Automagic**](https://github.com/methlabUZH/automagic/wiki/How-to-start#start-automagic), and [create a new project](https://github.com/methlabUZH/automagic/wiki/How-to-start#how-to-create-a-new-project) with your desired [configuration](https://github.com/methlabUZH/automagic/wiki/Configurations) where you choose the data folder to be the folder containing your dataset organised in BIDS format. If the project is created successfully, you can see **Automagic** recognising the number of subjects and files in your data folder. In this example we let the configuration to be the default configuration recommended by **Automagic** by not modifying anything. We choose a dataset that is obtained with respect to EGI specification and select the preset values of our lab. Therefore we need to simply select the _Use presets of Langer lab for EGI (HCGSN)_ checkbox.
