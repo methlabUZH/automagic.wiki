@@ -68,7 +68,7 @@ sub01-run2-task_EEG.mat
 sub01-run2-task_ET.mat
 ```
 
-2) BIDS format. Automagic also recognize BIDS format. In this case, Automagic expects an 'et' folder, as shown in the example below.
+2) BIDS format. Automagic also recognize BIDS format. In this case, Automagic expects an `et` folder, as shown in the example below.
 
 ```
 sub-<label>/
