@@ -43,8 +43,23 @@ In the Artifact removal section you can select EOG-regression, MARA (Winkler, Ha
 * In the EOG regression (Parra et al. 2005), EOG electrodes are used as a reference signal that is subtracted in proportion to their contribution to each EEG channel. Please indicate the indices of the EOG channels, separated by white space. In the case you choose to use the preset defaults of our lab for the EGI case, these channels are already known to **Automagic** and you need not to provide them. You can see the list of those channels [here](https://github.com/methlabUZH/automagic/wiki/How-to-start#preset-values-of-langer-lab).
 * MARA performs an ICA and detects and rejects artifactual independent components (Winkler, Haufe, and Tangermann 2011; Winkler et al. 2014). The ICA of MARA works best if the data is high pass filtered, so we recommend to filter the data with 1 Hz. Note that this filtering is only temporary and specifically for the ICA. This option will not be applied to the final preprocessed data. Note that MARA requires that EEG channels are labeled according to the 10-20 system. You should therefore provide a channel location `.chanlocs` where labels are according to 10-20 system (i.e. `'Fp1', 'Fp2', 'Fz', 'F3'`, etc.). Components extracted during ICA can be optionally stored before they are removed using the 'Save All Components' tickbox. 
 * ICLabel performs an ICA and detects and rejects artifactual independent components (Pion-Tonachini, Kreutz-Delgado, Makeig, 2019). The ICA of ICLabel works best if the data is high pass filtered, so we recommend to filter the data with 1 Hz. Note that this filtering is only temporary and specifically for the ICA. This option will not be applied to the final preprocessed data. There are categorical options for selecting identified artefacts to be subtracted/retained along with their probability of the IC being labelled as that component type. Two probability thresholds are required: the lower und upper threshold. Please note that the thresholds will never be or exceed 0 and 1. Components extracted during ICA can be optionally stored before they are removed using the 'Save All Components' tickbox.
-* IClabel with OPTICAT (Dimigen, O. (2020). Optimizing the ICA-based removal of ocular artifacts from free viewing EEG. NeuroImage, https://doi.org/10.1016/j.neuroimage.2019.116117). Current implementation of OPTICAT assumes that the EEG and ET files are stored in one subject folder. If there are more than 1 EEG and ET files in a given subject folder, the filenames of the EEG and ET files 
+* IClabel with OPTICAT (Dimigen, O. (2020). Optimizing the ICA-based removal of ocular artifacts from free viewing EEG. NeuroImage, https://doi.org/10.1016/j.neuroimage.2019.116117). Data folder must follow a restrict structure so that Automagic can read and merge EEG and ET recordings.
+
+1) Default Automagic folder structure
+
+```
+StudyFolder
+     Subject1
+          sub01-run1-task_EEG.mat
+          sub01-run1-task_ET.mat
+     Subject2
+          sub02-run1-task_EEG.mat
+          sub02-run1-task_ET.mat
+```          
+
+If there are more than 1 EEG and ET files in a given subject folder, the filenames of the EEG and ET files 
 MUST be identical and MUST end with _EEG.<ext> and _ET.<ext>, respectively.
+
 e.g.:
 ```
 sub01-run1-task_EEG.mat
@@ -52,6 +67,20 @@ sub01-run1-task_ET.mat
 sub01-run2-task_EEG.mat
 sub01-run2-task_ET.mat
 ```
+
+2) BIDS format. Automagic also recognize BIDS format. In this case, Automagic expects an 'et' folder, as shown in the example below.
+
+```
+sub-<label>/
+    [ses-<label>/]
+        eeg/
+            sub-<label>[_ses-<label>]_task-<label>[_acq-<label>][_run-<index>]_eeg.<extension>
+            sub-<label>...
+        et/
+            sub-<label>[_ses-<label>]_task-<label>[_acq-<label>][_run-<index>]_et.<extension>
+```
+
+
 
 * The implemented algorithm of the robust PCA ((Lin, Chen, and Ma 2010) estimates a low-dimensional subspace of the observed data, reflecting the signal that is cleaned from sparse corruptions. This method is generally faster but typically removes less artifacts than MARA as we have observed in validations. Unless you aim to tune the robust PCA, the default parameters work well for many situations. 
 
