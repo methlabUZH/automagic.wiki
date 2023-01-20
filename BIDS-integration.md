@@ -10,7 +10,7 @@ The image below demonstrates how the BIDS folder structure of the input data sho
 
 
 - if the `..._electrodes.tsv` or `..._channels.tsv` files are missing, Automagic will try to import the channel location information from EEGLAB template models. 
-- if the reference channel (and it's coordinates) is not provided in the `..._electrodes..tsv` file, Automagic will search for a reference in `..._eeg.json` file. If the reference is `Cz`, Automagic will automatically add it and it's coordinates to `EEG.chanlocs` (see `systemDependentParse.m`). To make it work, make sure to select `Add a new reference channel` in the `Reference Channel` section (default) in Main GUI before creating a project. 
+- if the reference channel (and it's coordinates) is not provided in the `..._electrodes.tsv` file, Automagic will search for a reference in `..._eeg.json` file. If the reference is `Cz`, Automagic will automatically add it and it's coordinates to `EEG.chanlocs` (see `systemDependentParse.m`). To make it work, make sure to select `Add a new reference channel` in the `Reference Channel` section (default) in Main GUI before creating a project. 
 - Alternatively, if you provide a channel location file before creating a project (i.e., `loc`, `ced`, `sfp`, etc.), Automagic will overwrite the EEGLAB's template or the `..._electrodes.tsv` information. 
 - if the `..._events.tsv` file is missing, Automagic will not import events to `EEG.events`. 
 
